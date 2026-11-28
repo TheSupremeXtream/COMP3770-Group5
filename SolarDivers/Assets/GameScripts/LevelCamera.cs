@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
+using Unity.Mathematics;
 using UnityEngine;
+using UnityEngine.Splines;
 
 public class LevelCamera : MonoBehaviour
 {
@@ -71,15 +73,28 @@ public class LevelCamera : MonoBehaviour
             return;
         }
 
-        Vector3 newVec = GetDirectionToNextKeyFrame();
-        float amount = cameraSpeed * dt;
+        if (currentKeyFrame.mvMode == KeyFrame.mode.linear)
+        {
+            Vector3 newVec = GetDirectionToNextKeyFrame();
+            float amount = cameraSpeed * dt;
+
+
+            position.x += newVec.x * amount;
+            position.y += newVec.y * amount;
+            position.z += newVec.z * amount;
+
+            transform.position = position;
+        }
+        else if(currentKeyFrame.mvMode == KeyFrame.mode.cubicBezier)
+        {
+            if(currentKeyFrame.bezierPoints.Length == 2)
+            {
+                float3 a = currentKeyFrame.bezierPoints[0].transform.position;
+                float3 b = currentKeyFrame.bezierPoints[1].transform.position;
+                BezierCurve bz = new BezierCurve(currentKeyFrame.position, a, b, nextKeyFrame.position);
+            }
+        }
         
-
-        position.x += newVec.x * amount;
-        position.y += newVec.y * amount;
-        position.z += newVec.z * amount;
-
-        transform.position = position;
     }
 
     private Vector3 GetDirectionToNextKeyFrame()

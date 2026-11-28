@@ -9,6 +9,15 @@ public class KeyFrame : MonoBehaviour
     [SerializeField] Vector3 rotation;
     public Vector3 position;
 
+    public enum mode
+    {
+        linear,
+        cubicBezier
+    }
+
+    public mode mvMode;
+
+    public GameObject[] bezierPoints;
     
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created

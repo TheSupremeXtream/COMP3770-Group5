@@ -1,7 +1,9 @@
 ﻿<Solution>
+  <Project Path="Unity.Splines.Examples.csproj" />
   <Project Path="SolarDivers.LevelWaves.csproj" />
   <Project Path="SolarDivers.LevelWaves.Tests.csproj" />
   <Project Path="Assembly-CSharp.csproj" />
+  <Project Path="Unity.Splines.Examples.Editor.csproj" />
   <Project Path="SolarDivers.LevelWaves.Editor.csproj" />
   <Project Path="Assembly-CSharp-Editor.csproj" />
 </Solution>
