@@ -76,22 +76,23 @@ MonoBehaviour:
   m_EditorClassIdentifier: SolarDivers.LevelWaves::TestEnemyMover
   enemyClass: 1
   pattern: 1
-  speed: 2.6
+  speed: 3
   acceleration: 3
   turnRate: 110
   turnAcceleration: 300
-  curveWidth: 2.6
+  curveWidth: 2
   flankWidth: 2.2
   sweepWidth: 6
   sweepZ: 6.5
   diveZ: 4.8
-  retreatZ: 7
+  retreatZ: 5
   retreatShift: 1.6
   straightBelowZ: 1.5
   lineUpBand: 1.8
   laneLimitX: 8
   maxLifetime: 16
   halfWidth: 0.75
+  separation: 0.6
 --- !u!114 &2971296478427020790
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -104,7 +105,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 96e3b197a27962f4db4da872861f58f0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: SolarDivers.LevelWaves::TestEnemyHealth
-  maxHealth: 20
+  maxHealth: 40
   visualRoot: {fileID: 3512402740449678334}
   hitFlashSeconds: 0.07
   explosionScale: 1

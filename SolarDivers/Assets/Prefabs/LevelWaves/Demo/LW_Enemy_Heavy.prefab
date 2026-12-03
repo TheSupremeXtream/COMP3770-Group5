@@ -2390,6 +2390,7 @@ MonoBehaviour:
   laneLimitX: 8
   maxLifetime: 16
   halfWidth: 1.1
+  separation: 0.6
 --- !u!114 &7449994259281722821
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2402,7 +2403,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 96e3b197a27962f4db4da872861f58f0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: SolarDivers.LevelWaves::TestEnemyHealth
-  maxHealth: 30
+  maxHealth: 60
   visualRoot: {fileID: 7893703423915224703}
   hitFlashSeconds: 0.07
   explosionScale: 1.35
@@ -2640,15 +2641,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 8621274641893042906, guid: 378472f6c61cc6b5fbce17983d3e4013, type: 3}
       propertyPath: m_LocalScale.x
-      value: 20
+      value: 40
       objectReference: {fileID: 0}
     - target: {fileID: 8621274641893042906, guid: 378472f6c61cc6b5fbce17983d3e4013, type: 3}
       propertyPath: m_LocalScale.y
-      value: 20
+      value: 40
       objectReference: {fileID: 0}
     - target: {fileID: 8621274641893042906, guid: 378472f6c61cc6b5fbce17983d3e4013, type: 3}
       propertyPath: m_LocalScale.z
-      value: 20
+      value: 40
       objectReference: {fileID: 0}
     - target: {fileID: 8621274641893042906, guid: 378472f6c61cc6b5fbce17983d3e4013, type: 3}
       propertyPath: m_LocalPosition.x

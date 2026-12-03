@@ -13,12 +13,12 @@ MonoBehaviour:
   m_Name: TEST_Difficulty_Encounter01
   m_EditorClassIdentifier: SolarDivers.LevelWaves::TestDifficultyProfile
   waves:
-  - label: Wave 1 - sweep, curved pass, dive and retreat
+  - label: Wave 1 - sweep, curved pass, pass and retreat, side sweep
     speedMultiplier: 1
     turnRateMultiplier: 1
     pathWidthMultiplier: 1
     alternateFlanks: 0
-    groupPatterns: 030000000100000004000000i
+    groupPatterns: 03000000010000000400000003000000i
     keepOwnPattern: 0
     reactAfterDistance: 2.5
     laneSeekDistance: 0
@@ -39,12 +39,12 @@ MonoBehaviour:
     rocketClasses: 0
     groupLeaderRocket: 0
     rocketWarningSeconds: 1
-  - label: Wave 2 - combined patterns, bursts, first rockets
+  - label: Wave 2 - intercepted attack
     speedMultiplier: 1.05
     turnRateMultiplier: 1
     pathWidthMultiplier: 1.1
     alternateFlanks: 1
-    groupPatterns: 050000000300000004000000i
+    groupPatterns: 05000000030000000500000001000000i
     keepOwnPattern: 0
     reactAfterDistance: 2.5
     laneSeekDistance: 1.5

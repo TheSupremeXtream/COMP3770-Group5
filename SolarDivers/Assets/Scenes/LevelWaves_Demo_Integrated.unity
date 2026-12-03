@@ -726,43 +726,46 @@ MonoBehaviour:
     formation: 0
     enemyPrefabs:
     - {fileID: 2707722186768942068, guid: e6ab416eb05949b4c9ef08cf05a683de, type: 3}
-    enemiesPerGroup: 4
-    groupCount: 3
-    spacing: 2.5
+    enemiesPerGroup: 5
+    groupCount: 4
+    spacing: 3
     spawnStyle: 0
     spawnInterval: 0
     delayBetweenGroups: 4
     groupEntryOffsets:
-    - -4
-    - 4
-    - 0
+    - -5
+    - 2
+    - 5
+    - -2
     delayBeforeWave: 2
     clearTimeout: 15
   - waveName: Wave 2 - Interceptor Dives
     formation: 1
     enemyPrefabs:
-    - {fileID: 2707722186768942068, guid: e6ab416eb05949b4c9ef08cf05a683de, type: 3}
+    - {fileID: 1530532843402984150, guid: 785e134fdc070724d91e45a15931a610, type: 3}
     - {fileID: 2707722186768942068, guid: e6ab416eb05949b4c9ef08cf05a683de, type: 3}
     - {fileID: 2707722186768942068, guid: e6ab416eb05949b4c9ef08cf05a683de, type: 3}
     - {fileID: 2707722186768942068, guid: e6ab416eb05949b4c9ef08cf05a683de, type: 3}
     - {fileID: 1530532843402984150, guid: 785e134fdc070724d91e45a15931a610, type: 3}
     enemiesPerGroup: 5
-    groupCount: 3
-    spacing: 1.8
+    groupCount: 4
+    spacing: 2
     spawnStyle: 0
     spawnInterval: 0
     delayBetweenGroups: 3.5
     groupEntryOffsets:
     - 4.5
     - -4.5
-    - 0
-    delayBeforeWave: 2.5
+    - 4.5
+    - -4.5
+    delayBeforeWave: 2
     clearTimeout: 18
   - waveName: Wave 3 - Martioness Escort
     formation: 2
     enemyPrefabs:
     - {fileID: 2707722186768942068, guid: e6ab416eb05949b4c9ef08cf05a683de, type: 3}
     - {fileID: 1530532843402984150, guid: 785e134fdc070724d91e45a15931a610, type: 3}
+    - {fileID: 2663753543661161782, guid: acd66f44c5583954589c02260dfd9cc3, type: 3}
     - {fileID: 2663753543661161782, guid: acd66f44c5583954589c02260dfd9cc3, type: 3}
     enemiesPerGroup: 6
     groupCount: 3
@@ -1280,8 +1283,8 @@ Transform:
   m_GameObject: {fileID: 785921756}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0.7071068, w: 0.7071068}
-  m_LocalPosition: {x: 0, y: -120, z: -79}
-  m_LocalScale: {x: 250, y: 250, z: 250}
+  m_LocalPosition: {x: -0, y: -26.3, z: -1.6}
+  m_LocalScale: {x: 20, y: 20, z: 20}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 1135665985}
@@ -1635,7 +1638,7 @@ Transform:
   m_GameObject: {fileID: 1400774233}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 1, z: -0, w: -0.00000004371139}
-  m_LocalPosition: {x: 0, y: -50, z: 40}
+  m_LocalPosition: {x: 0, y: -50, z: 55}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1883,7 +1886,7 @@ ParticleSystem:
         m_RotationOrder: 4
     startSizeY:
       serializedVersion: 3
-      minMaxState: 0
+      minMaxState: 3
       scalar: 1
       minScalar: 1
       maxCurve:
@@ -1900,7 +1903,7 @@ ParticleSystem:
         m_RotationOrder: 4
     startSizeZ:
       serializedVersion: 3
-      minMaxState: 0
+      minMaxState: 3
       scalar: 1
       minScalar: 1
       maxCurve:
@@ -3933,7 +3936,7 @@ Transform:
   m_GameObject: {fileID: 1441163078}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 1, z: -0, w: -0.00000004371139}
-  m_LocalPosition: {x: 0, y: -4, z: 13}
+  m_LocalPosition: {x: 0, y: -4, z: 15}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -6867,7 +6870,7 @@ Transform:
   m_GameObject: {fileID: 1789172400}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 1, z: -0, w: -0.00000004371139}
-  m_LocalPosition: {x: 0, y: -90, z: 66}
+  m_LocalPosition: {x: 0, y: -79.6, z: 115.7}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -9448,7 +9451,7 @@ Transform:
   m_GameObject: {fileID: 2093528427}
   serializedVersion: 2
   m_LocalRotation: {x: 0.6743797, y: 0.2126311, z: -0.2126311, w: 0.6743797}
-  m_LocalPosition: {x: 34, y: -70, z: -40}
+  m_LocalPosition: {x: 34, y: -70, z: -20}
   m_LocalScale: {x: 62, y: 62, z: 62}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -9555,7 +9558,7 @@ Transform:
   m_GameObject: {fileID: 2111942192}
   serializedVersion: 2
   m_LocalRotation: {x: 0.6963643, y: -0.12278781, z: 0.12278781, w: 0.6963643}
-  m_LocalPosition: {x: -28, y: -70, z: 14}
+  m_LocalPosition: {x: -28, y: -70, z: 50}
   m_LocalScale: {x: 75, y: 75, z: 75}
   m_ConstrainProportionsScale: 0
   m_Children: []
