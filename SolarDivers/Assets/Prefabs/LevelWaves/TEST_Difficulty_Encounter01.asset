@@ -13,12 +13,12 @@ MonoBehaviour:
   m_Name: TEST_Difficulty_Encounter01
   m_EditorClassIdentifier: SolarDivers.LevelWaves::TestDifficultyProfile
   waves:
-  - label: Wave 1 - sweep, curved pass, pass and retreat, side sweep
+  - label: Wave 1 - sweep, curved pass, dive and retreat
     speedMultiplier: 1
     turnRateMultiplier: 1
     pathWidthMultiplier: 1
     alternateFlanks: 0
-    groupPatterns: 03000000010000000400000003000000i
+    groupPatterns: 030000000100000004000000i
     keepOwnPattern: 0
     reactAfterDistance: 2.5
     laneSeekDistance: 0
@@ -29,7 +29,7 @@ MonoBehaviour:
     pursuitClasses: 0
     pursuitSeconds: 1
     variation: 0.15
-    aimedShooterEveryNth: 4
+    aimedShooterEveryNth: 2
     telegraphSeconds: 1
     shotSpeed: 7
     shotsPerBurst: 1
@@ -39,12 +39,12 @@ MonoBehaviour:
     rocketClasses: 0
     groupLeaderRocket: 0
     rocketWarningSeconds: 1
-  - label: Wave 2 - intercepted attack
+  - label: Wave 2 - combined patterns, bursts, first rockets
     speedMultiplier: 1.05
     turnRateMultiplier: 1
     pathWidthMultiplier: 1.1
     alternateFlanks: 1
-    groupPatterns: 05000000030000000500000001000000i
+    groupPatterns: 050000000300000004000000i
     keepOwnPattern: 0
     reactAfterDistance: 2.5
     laneSeekDistance: 1.5
@@ -58,12 +58,12 @@ MonoBehaviour:
     aimedShooterEveryNth: 3
     telegraphSeconds: 0.9
     shotSpeed: 8
-    shotsPerBurst: 3
-    burstInterval: 0.14
+    shotsPerBurst: 2
+    burstInterval: 0.2
     leadFactor: 0.35
     maxLead: 1.5
     rocketClasses: 0
-    groupLeaderRocket: 1
+    groupLeaderRocket: 0
     rocketWarningSeconds: 1.1
   - label: 'Wave 3 - pressure: flanks, pursuit, bursts and rockets'
     speedMultiplier: 1.1
@@ -84,19 +84,45 @@ MonoBehaviour:
     aimedShooterEveryNth: 2
     telegraphSeconds: 0.85
     shotSpeed: 8.5
-    shotsPerBurst: 4
-    burstInterval: 0.13
+    shotsPerBurst: 3
+    burstInterval: 0.2
+    leadFactor: 0.5
+    maxLead: 1.8
+    rocketClasses: 1
+    groupLeaderRocket: 0
+    rocketWarningSeconds: 1
+  - label: Wave 4 - boss fight
+    speedMultiplier: 0.5
+    turnRateMultiplier: 0.25
+    pathWidthMultiplier: 1
+    alternateFlanks: 0
+    groupPatterns: 
+    keepOwnPattern: 0
+    reactAfterDistance: 2.5
+    laneSeekDistance: 1.2
+    flankingClasses: 0
+    flankOffset: 2.4
+    trackingSeconds: 0.6
+    maxReposition: 4
+    pursuitClasses: 0
+    pursuitSeconds: 0.8
+    variation: 0.2
+    aimedShooterEveryNth: 1
+    telegraphSeconds: 0.85
+    shotSpeed: 8
+    shotsPerBurst: 3
+    burstInterval: 0.2
     leadFactor: 0.5
     maxLead: 1.8
     rocketClasses: 1
     groupLeaderRocket: 0
     rocketWarningSeconds: 1
   minEscapeGap: 2.6
-  maxShotsInFlight: 2
-  minSecondsBetweenAttacks: 1.2
+  maxShotsInFlight: 3
+  minSecondsBetweenAttacks: 1
   minFireDistance: 7
-  fireWindowZ: {x: 3, y: 8.5}
-  fireWindowX: 9.5
+  fireWindowZ: {x: 3, y: 9}
+  fireWindowX: 12
   aimLockSeconds: 0.3
   holdFireWhilePlayerRecovers: 1
   maxRocketsInFlight: 2

@@ -734,9 +734,9 @@ MonoBehaviour:
     delayBetweenGroups: 4
     groupEntryOffsets:
     - -5
-    - 2
+    - 3
     - 5
-    - -2
+    - -3
     delayBeforeWave: 2
     clearTimeout: 15
   - waveName: Wave 2 - Interceptor Dives
@@ -744,7 +744,7 @@ MonoBehaviour:
     enemyPrefabs:
     - {fileID: 1530532843402984150, guid: 785e134fdc070724d91e45a15931a610, type: 3}
     - {fileID: 2707722186768942068, guid: e6ab416eb05949b4c9ef08cf05a683de, type: 3}
-    - {fileID: 2707722186768942068, guid: e6ab416eb05949b4c9ef08cf05a683de, type: 3}
+    - {fileID: 1530532843402984150, guid: 785e134fdc070724d91e45a15931a610, type: 3}
     - {fileID: 2707722186768942068, guid: e6ab416eb05949b4c9ef08cf05a683de, type: 3}
     - {fileID: 1530532843402984150, guid: 785e134fdc070724d91e45a15931a610, type: 3}
     enemiesPerGroup: 5
@@ -754,10 +754,10 @@ MonoBehaviour:
     spawnInterval: 0
     delayBetweenGroups: 3.5
     groupEntryOffsets:
-    - 4.5
-    - -4.5
-    - 4.5
-    - -4.5
+    - 5
+    - -5
+    - 5
+    - -5
     delayBeforeWave: 2
     clearTimeout: 18
   - waveName: Wave 3 - Martioness Escort
@@ -769,16 +769,33 @@ MonoBehaviour:
     - {fileID: 2663753543661161782, guid: acd66f44c5583954589c02260dfd9cc3, type: 3}
     enemiesPerGroup: 6
     groupCount: 3
-    spacing: 2
+    spacing: 3
     spawnStyle: 1
     spawnInterval: 0.5
     delayBetweenGroups: 3
     groupEntryOffsets:
-    - -2
-    - 2
-    - 0
-    delayBeforeWave: 2.5
+    - -5
+    - 5
+    - -5
+    delayBeforeWave: 2
     clearTimeout: 26
+  - waveName: Wave 4 - Boss Encounter
+    formation: 1
+    enemyPrefabs:
+    - {fileID: 8458167271809915431, guid: e125f71fd063ef6aabd59dae464360f8, type: 3}
+    - {fileID: 2663753543661161782, guid: acd66f44c5583954589c02260dfd9cc3, type: 3}
+    - {fileID: 2663753543661161782, guid: acd66f44c5583954589c02260dfd9cc3, type: 3}
+    - {fileID: 2663753543661161782, guid: acd66f44c5583954589c02260dfd9cc3, type: 3}
+    - {fileID: 2663753543661161782, guid: acd66f44c5583954589c02260dfd9cc3, type: 3}
+    enemiesPerGroup: 5
+    groupCount: 1
+    spacing: 1
+    spawnStyle: 0
+    spawnInterval: 0.5
+    delayBetweenGroups: 3
+    groupEntryOffsets: []
+    delayBeforeWave: 2.5
+    clearTimeout: 30
   spawnOrigin: {fileID: 859022703}
   spawnParent: {fileID: 1534756233}
   encounterBounds:
@@ -786,7 +803,7 @@ MonoBehaviour:
     m_Extent: {x: 12, y: 5, z: 13}
   boundsSpace: {fileID: 179155867}
   autoStart: 1
-  entryWarningSeconds: 1.2
+  entryWarningSeconds: 2
   onWaveStarted:
     m_PersistentCalls:
       m_Calls: []
