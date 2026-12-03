@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c98a3e5e6965734b9119488fe229444, type: 3}
+  m_Name: TestDialogue
+  m_EditorClassIdentifier: Assembly-CSharp::GameFlow.Dialogue.DialogueSequence
+  pauseGameplay: 1
+  nextSceneOnComplete: 
+  lines:
+  - speakerName: '{PLAYER_NAME}'
+    portrait: {fileID: -7881414284890356871, guid: 135b0b4f2935ebb44ae684de1c2dc3e4, type: 3}
+    text: Hello World
+    voiceBlip: {fileID: 0}
+  - speakerName: Uzuki
+    portrait: {fileID: 7335879582649603809, guid: cbb409ffc8846a344b157e4370dabe53, type: 3}
+    text: Heya!
+    voiceBlip: {fileID: 0}
+  - speakerName: Darell
+    portrait: {fileID: -6186425702707735732, guid: 6f5bdca9ff5e5114cb94a3fb78dfedf3, type: 3}
+    text: Um, Hi.
+    voiceBlip: {fileID: 0}

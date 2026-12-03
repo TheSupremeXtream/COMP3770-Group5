@@ -1,0 +1,117 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c98a3e5e6965734b9119488fe229444, type: 3}
+  m_Name: Intro
+  m_EditorClassIdentifier: Assembly-CSharp::GameFlow.Dialogue.DialogueSequence
+  pauseGameplay: 1
+  nextSceneOnComplete: 
+  lines:
+  - speakerName: 
+    portrait: {fileID: 0}
+    text: 'The year is AD 3026. '
+    voiceBlip: {fileID: 0}
+  - speakerName: 
+    portrait: {fileID: 0}
+    text: 'A great forever war has been raging for nearly 1000 years. '
+    voiceBlip: {fileID: 0}
+  - speakerName: 
+    portrait: {fileID: 0}
+    text: 'This "Thousand Years War" has been fought for so long that neither side even particularly remembers why they fight, only that they always have been fighting. '
+    voiceBlip: {fileID: 0}
+  - speakerName: Rear Admiral Vandham
+    portrait: {fileID: -8585764286475924476, guid: 79ba8d7b76523f04c9c90264e5b1afa2, type: 3}
+    text: This is Earth Federation Rear Admiral Vandham to Solar Divers, do you copy?
+    voiceBlip: {fileID: 0}
+  - speakerName: '{PLAYER_NAME}'
+    portrait: {fileID: -7881414284890356871, guid: 135b0b4f2935ebb44ae684de1c2dc3e4, type: 3}
+    text: This is Earth Federation Major {PLAYER_NAME}, over.
+    voiceBlip: {fileID: 0}
+  - speakerName: Darell
+    portrait: {fileID: -6186425702707735732, guid: 6f5bdca9ff5e5114cb94a3fb78dfedf3, type: 3}
+    text: 'This is Earth Federation First Captain Darell, over. '
+    voiceBlip: {fileID: 0}
+  - speakerName: Bowman
+    portrait: {fileID: 1232333634699902141, guid: 9472d06796505be43a4a1e8922f1b1b3, type: 3}
+    text: 'This is Earth Federation Second Captain Bowman, over. '
+    voiceBlip: {fileID: 0}
+  - speakerName: Sinclair
+    portrait: {fileID: 187412967333327278, guid: b3688cf279544184094deccb0474f267, type: 3}
+    text: This is Earth Federation First Lieutenant Sinclair, over.
+    voiceBlip: {fileID: 0}
+  - speakerName: Uzuki
+    portrait: {fileID: 7335879582649603809, guid: cbb409ffc8846a344b157e4370dabe53, type: 3}
+    text: This is Earth Federation Second Lieutenant Uzuki of the wonderful Solar Divers, over!
+    voiceBlip: {fileID: 0}
+  - speakerName: Darell
+    portrait: {fileID: -6186425702707735732, guid: 6f5bdca9ff5e5114cb94a3fb78dfedf3, type: 3}
+    text: Uzuki, how many times have I told you-.
+    voiceBlip: {fileID: 0}
+  - speakerName: Rear Admiral Vandham
+    portrait: {fileID: -8585764286475924476, guid: 79ba8d7b76523f04c9c90264e5b1afa2, type: 3}
+    text: 'Leave it, Captain. '
+    voiceBlip: {fileID: 0}
+  - speakerName: Darell
+    portrait: {fileID: -6186425702707735732, guid: 6f5bdca9ff5e5114cb94a3fb78dfedf3, type: 3}
+    text: 'Affirmative, over. '
+    voiceBlip: {fileID: 0}
+  - speakerName: Rear Admiral Vandham
+    portrait: {fileID: -8585764286475924476, guid: 79ba8d7b76523f04c9c90264e5b1afa2, type: 3}
+    text: Solar Divers. Your current mission, an emergency rescue operation at the junction of the Martian space elevator system.
+    voiceBlip: {fileID: 0}
+  - speakerName: Rear Admiral Vandham
+    portrait: {fileID: -8585764286475924476, guid: 79ba8d7b76523f04c9c90264e5b1afa2, type: 3}
+    text: Your first objective is to safely secure the target and perform a rendezvous maneuver over Martian orbital space.
+    voiceBlip: {fileID: 0}
+  - speakerName: Rear Admiral Vandham
+    portrait: {fileID: -8585764286475924476, guid: 79ba8d7b76523f04c9c90264e5b1afa2, type: 3}
+    text: Your second objective is to fall towards the gravity well and circle the planet and make a 180 back towards the designated rendezvous point at Earth L3.
+    voiceBlip: {fileID: 0}
+  - speakerName: '{PLAYER_NAME}'
+    portrait: {fileID: -7881414284890356871, guid: 135b0b4f2935ebb44ae684de1c2dc3e4, type: 3}
+    text: Sir! Objective has been received, loud and clear, over.
+    voiceBlip: {fileID: 0}
+  - speakerName: Rear Admiral Vandham
+    portrait: {fileID: -8585764286475924476, guid: 79ba8d7b76523f04c9c90264e5b1afa2, type: 3}
+    text: You are currently ready to intercept Martian orbital space. Imperial deep space radar will pin point your location and effectively trip the alarms.
+    voiceBlip: {fileID: 0}
+  - speakerName: Rear Admiral Vandham
+    portrait: {fileID: -8585764286475924476, guid: 79ba8d7b76523f04c9c90264e5b1afa2, type: 3}
+    text: If not for the emergency, this mission would not be issued. Nonetheless, desperate times call for desperate measures.
+    voiceBlip: {fileID: 0}
+  - speakerName: Rear Admiral Vandham
+    portrait: {fileID: -8585764286475924476, guid: 79ba8d7b76523f04c9c90264e5b1afa2, type: 3}
+    text: Therefore, I wish you all the best of luck.
+    voiceBlip: {fileID: 0}
+  - speakerName: Rear Admiral Vandham
+    portrait: {fileID: -8585764286475924476, guid: 79ba8d7b76523f04c9c90264e5b1afa2, type: 3}
+    text: This is Admiral Vandham, signing off.
+    voiceBlip: {fileID: 0}
+  - speakerName: Rear Admiral Vandham
+    portrait: {fileID: -8585764286475924476, guid: 79ba8d7b76523f04c9c90264e5b1afa2, type: 3}
+    text: Godspeed. Solar Divers.
+    voiceBlip: {fileID: 0}
+  - speakerName: All
+    portrait: {fileID: 0}
+    text: Sir, yes sir!
+    voiceBlip: {fileID: 0}
+  - speakerName: 
+    portrait: {fileID: 0}
+    text: The main belligerents of the conflict are the Earth Federation and the Martian Empire.
+    voiceBlip: {fileID: 0}
+  - speakerName: 
+    portrait: {fileID: 0}
+    text: You are part of an Earth Federation squadron known as the Solar Divers.
+    voiceBlip: {fileID: 0}
+  - speakerName: 
+    portrait: {fileID: 0}
+    text: The fate of your world is now in your hands.
+    voiceBlip: {fileID: 0}
