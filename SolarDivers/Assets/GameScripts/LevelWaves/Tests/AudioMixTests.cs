@@ -80,6 +80,7 @@ public class AudioMixTests
         yield return UnityEditor.SceneManagement.EditorSceneManager.LoadSceneAsyncInPlayMode(DemoPath, new LoadSceneParameters(LoadSceneMode.Additive));
         scene = LevelWavesTestScenes.Newest(DemoPath);
         Assert.IsTrue(scene.isLoaded, "Integrated demo scene did not load");
+        LevelWavesTestScenes.BypassWaveDialogue(scene); // these tests cover sound, not dialogue
         yield return null;
     }
 

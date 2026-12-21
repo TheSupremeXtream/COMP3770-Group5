@@ -21,6 +21,25 @@ public static class LevelWavesTestScenes
         return found;
     }
 
+    // The demo level plays Ronit's dialogue after waves and waits for the player to click through it. Wave-only tests
+    // bypass it by switching off the scene's WaveDialogueDirector (the game keeps it on; DialogueFlowTests covers it).
+    // Found by type name: the director lives in Assembly-CSharp, which this test assembly cannot reference.
+    public static void BypassWaveDialogue(Scene scene)
+    {
+        foreach (UnityEngine.GameObject root in scene.GetRootGameObjects())
+        {
+            foreach (UnityEngine.Behaviour b in root.GetComponentsInChildren<UnityEngine.Behaviour>(true))
+            {
+                if (b != null && b.GetType().Name == "WaveDialogueDirector")
+                {
+                    b.enabled = false;
+                    return;
+                }
+            }
+        }
+        NUnit.Framework.Assert.Fail($"{scene.name} has no WaveDialogueDirector to bypass");
+    }
+
     // Unloads every loaded copy of the scene at 'path'.
     public static IEnumerator UnloadAll(string path)
     {

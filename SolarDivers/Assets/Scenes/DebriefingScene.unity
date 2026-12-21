@@ -4026,6 +4026,51 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &926141171
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 926141173}
+  - component: {fileID: 926141172}
+  m_Layer: 0
+  m_Name: GameSession
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &926141172
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 926141171}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7d3a27aafa192a846b7685533a9eade7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameFlow.Dialogue.GameSession
+  defaultPlayerName: Johnson
+--- !u!4 &926141173
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 926141171}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1073949752
 GameObject:
   m_ObjectHideFlags: 0
@@ -4453,7 +4498,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1280039758}
-  - component: {fileID: 1280039757}
   - component: {fileID: 1280039756}
   m_Layer: 0
   m_Name: GameSystems
@@ -4482,19 +4526,6 @@ MonoBehaviour:
   voiceAudioSource: {fileID: 0}
   charsPerSecond: 40
   allowClickOrSpaceToAdvance: 1
---- !u!114 &1280039757
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1280039755}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7d3a27aafa192a846b7685533a9eade7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GameFlow.Dialogue.GameSession
-  defaultPlayerName: Johnson
 --- !u!4 &1280039758
 Transform:
   m_ObjectHideFlags: 0
@@ -14266,6 +14297,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   speed: 0.15
+  acceleration: 75
+  deceleration: 100
 --- !u!143 &1753538626
 CharacterController:
   m_ObjectHideFlags: 0
@@ -15008,3 +15041,4 @@ SceneRoots:
   - {fileID: 677472010}
   - {fileID: 1280039758}
   - {fileID: 639093075}
+  - {fileID: 926141173}

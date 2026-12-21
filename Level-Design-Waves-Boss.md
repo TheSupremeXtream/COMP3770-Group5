@@ -660,6 +660,36 @@ Manual play-test checklist (`LevelWaves_Demo_Integrated`, Unity 6000.6.3f1):
 - [ ] **Compare:** play once hugging the left edge in wave 2 (as in the Nov 18 screenshot). Ships should no longer fly inside each other; note any pairs that still touch, and whether ships visibly slowing down to let others cross looks odd.
 - [ ] **Blue placeholder:** press Play twice. If enemies show cyan only the first time, it is shader compilation; if it persists, report it.
 
+### Milestone 3 story flow and wave dialogue (with Ronit's dialogue system)
+
+Scene order (Build Settings): **TitleScreen -> Intro -> LevelWaves_Demo_Integrated -> DebriefingScene**. Start from
+`Assets/Scenes/TitleScreen.unity`.
+
+- **TitleScreen:** the player types a name in Ronit's field (blank = Johnson), and Start! fades to Intro (it pointed
+  to a scene that does not exist, `OpeningCutscene`). `GameSession` now sits on its own root object in Ronit's three
+  scenes, so the name carries over without also carrying that scene's `DialogueManager` along.
+- **Intro:** after its last line it fades to the level (`Intro.asset` -> `nextSceneOnComplete`).
+- **Level:** `WaveDialogueDirector` (new, `Assets/Scripts/Dialogue/`) listens to the encounter. After wave 1
+  (`TutorialWave1`) and wave 2 (`TutorialWave2`) the dialogue plays once with gameplay paused, and the next wave starts
+  only after its last line. Wave 3 leads straight into the boss. After the boss, Ronit's "After Wave 3" lines
+  (`TutorialWave3 1`) play, and Debriefing loads only after the last of them. Pressing **R** during any dialogue clears
+  it, unpauses and starts the level fresh (and Debriefing does not load).
+- **Debriefing:** plays Ronit's L3 dialogue over his room artwork.
+
+Changes outside the dialogue scripts: `WaveEncounter.HoldAfterWave` (the encounter waits while it is set),
+`DialogueManager.CancelSequence()` (used on restart), and `EncounterDebugHUD.SetControlsVisible()`. The bottom controls
+bar is hidden while dialogue is open, because the dialogue box sits in the same place, and comes back when play
+resumes or on restart. Ronit's wave 1 line showed a literal `[name]`; it now uses `{PLAYER_NAME}` like his other lines.
+
+The level's dialogue canvas was copied from Debriefing, and its `Background` image (the room picture) is switched off
+in the level. While it was on, it covered the gameplay.
+
+Tests: wave-only tests (`IntegratedDemoTests`, `AudioMixTests`) switch the director off for the test only, and check
+the enemy count the scene's waves configure (63 with the boss, not 45). `DialogueFlowTests` plays the whole flow from
+TitleScreen, typing into the name field: with a custom name and with a blank name (Johnson). It checks that each
+dialogue plays once, that the name appears in every dialogue, that the controls bar hides and comes back, and that
+restarting during a dialogue works.
+
 ---
 
 ## Test scene and controls

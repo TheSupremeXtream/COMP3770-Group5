@@ -163,6 +163,22 @@ namespace GameFlow.Dialogue
             _typeRoutine = null;
         }
 
+        // Stops the active sequence immediately and hides the UI without raising OnDialogueEnded or loading the
+        // sequence's next scene (used when the level restarts mid-dialogue).
+        public void CancelSequence()
+        {
+            if (_typeRoutine != null)
+            {
+                StopCoroutine(_typeRoutine);
+                _typeRoutine = null;
+            }
+            _isTyping = false;
+            _activeSequence = null;
+            IsDialogueActive = false;
+            CurrentSequencePausesGameplay = false;
+            HideUIImmediate();
+        }
+
         private void EndSequence()
         {
             DialogueSequence finishedSequence = _activeSequence;
