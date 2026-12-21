@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -35,6 +36,15 @@ namespace GameFlow.Dialogue
         private bool _isTyping;
         private string _currentFullLine;
 
+        [Header("Box Size")]
+        [Tooltip("Panel height for short lines (canvas reference pixels). The panel grows upward from here to fit a longer line.")]
+        [SerializeField] private float minPanelHeight = 290f;
+        [Tooltip("Tallest the panel may grow. A line that still does not fit is split across pages (Space shows the next page).")]
+        [SerializeField] private float maxPanelHeight = 430f;
+
+        private readonly List<string> _pages = new List<string>();
+        private int _pageIndex;
+
         private void Awake()
         {
             if (Instance != null && Instance != this)
@@ -44,6 +54,14 @@ namespace GameFlow.Dialogue
             }
 
             Instance = this;
+            if (dialogueBodyText != null)
+            {
+                // Keep one readable size; long lines grow the box or page instead of shrinking or clipping.
+                dialogueBodyText.enableAutoSizing = false;
+                dialogueBodyText.textWrappingMode = TextWrappingModes.Normal;
+                dialogueBodyText.overflowMode = TextOverflowModes.Overflow;
+                dialogueBodyText.margin = Vector4.zero;   // text stays inside its own rect, which the panel is sized around
+            }
             HideUIImmediate();
         }
 
@@ -100,6 +118,13 @@ namespace GameFlow.Dialogue
                 return;
             }
 
+            if (_pageIndex + 1 < _pages.Count)
+            {
+                _pageIndex++;
+                ShowPage();
+                return;
+            }
+
             _lineIndex++;
             if (_lineIndex < _activeSequence.lines.Count)
             {
@@ -128,19 +153,82 @@ namespace GameFlow.Dialogue
                 portraitImage.sprite = line.portrait;
             }
 
-            _currentFullLine = GameSession.Instance != null
+            string fullLine = GameSession.Instance != null
                 ? GameSession.Instance.FormatText(line.text)
                 : line.text;
-
-            if (continueIndicator != null) continueIndicator.SetActive(false);
 
             if (line.voiceBlip != null && voiceAudioSource != null)
             {
                 voiceAudioSource.PlayOneShot(line.voiceBlip);
             }
 
+            BuildPages(fullLine ?? string.Empty);
+            _pageIndex = 0;
+            ShowPage();
+        }
+
+        private void ShowPage()
+        {
+            _currentFullLine = _pages[_pageIndex];
+            FitPanelTo(_currentFullLine);
+            if (continueIndicator != null) continueIndicator.SetActive(false);
+
             if (_typeRoutine != null) StopCoroutine(_typeRoutine);
             _typeRoutine = StartCoroutine(TypeLineRoutine(_currentFullLine));
+        }
+
+        // Body text area at the panel's current size, and how much taller it may get before the panel hits its cap.
+        private bool TryMeasureBody(out float width, out float chrome, out RectTransform panelRect)
+        {
+            width = 0f; chrome = 0f; panelRect = null;
+            if (dialogueBodyText == null || dialoguePanel == null) return false;
+            panelRect = dialoguePanel.transform as RectTransform;
+            if (panelRect == null) return false;
+            Canvas.ForceUpdateCanvases();
+            Rect body = dialogueBodyText.rectTransform.rect;
+            width = body.width;
+            chrome = panelRect.rect.height - body.height;   // padding above (speaker name) and below the body text
+            return width > 1f;
+        }
+
+        private float BodyHeightFor(string text, float width) => dialogueBodyText.GetPreferredValues(text, width, 0f).y;
+
+        // Splits a line at word boundaries so each page fits the tallest panel; most lines are a single page.
+        private void BuildPages(string fullLine)
+        {
+            _pages.Clear();
+            if (!TryMeasureBody(out float width, out float chrome, out _) ||
+                BodyHeightFor(fullLine, width) <= maxPanelHeight - chrome)
+            {
+                _pages.Add(fullLine);
+                return;
+            }
+
+            float maxBody = maxPanelHeight - chrome;
+            string[] words = fullLine.Split(' ');
+            string page = string.Empty;
+            foreach (string word in words)
+            {
+                string candidate = page.Length == 0 ? word : page + " " + word;
+                if (page.Length > 0 && BodyHeightFor(candidate, width) > maxBody)
+                {
+                    _pages.Add(page);
+                    page = word;
+                }
+                else
+                {
+                    page = candidate;
+                }
+            }
+            if (page.Length > 0) _pages.Add(page);
+        }
+
+        // Grows (or shrinks back) the panel upward so the whole page sits inside it, between the min and max height.
+        private void FitPanelTo(string pageText)
+        {
+            if (!TryMeasureBody(out float width, out float chrome, out RectTransform panelRect)) return;
+            float wanted = BodyHeightFor(pageText, width) + chrome;
+            panelRect.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, Mathf.Clamp(wanted, minPanelHeight, maxPanelHeight));
         }
 
         private IEnumerator TypeLineRoutine(string fullText)
