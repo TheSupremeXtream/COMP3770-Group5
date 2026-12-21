@@ -2,7 +2,8 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 
 // PLACEHOLDER game-flow glue for the wave test scene (Ronit owns real game management).
-// Player defeated -> encounter fails, ship stops. R -> full restart of ship, health, shots (player and enemy), effects, sounds and encounter.
+// Player defeated -> encounter fails, ship stops; R then retries the wave the player died in (full hull, field cleared).
+// R at any other time -> full restart of ship, health, shots (player and enemy), effects, sounds and encounter.
 public class EncounterTestHarness : MonoBehaviour
 {
     [SerializeField] private WaveEncounter encounter;
@@ -66,6 +67,20 @@ public class EncounterTestHarness : MonoBehaviour
     {
         if (Keyboard.current != null && Keyboard.current.rKey.wasPressedThisFrame)
         {
+            PressRestartKey();
+        }
+    }
+
+    // What R does: after a defeat it retries the wave the player died in; at any other time (gameplay, dialogue, level
+    // cleared) it restarts everything from wave 1.
+    public void PressRestartKey()
+    {
+        if (encounter != null && encounter.IsFailed)
+        {
+            RetryWave();
+        }
+        else
+        {
             RestartAll();
         }
     }
@@ -120,9 +135,31 @@ public class EncounterTestHarness : MonoBehaviour
         }
     }
 
+    // Full restart (R during play or dialogue, or after clearing the level): everything back to wave 1.
     public void RestartAll()
     {
         onRestart.Invoke();
+        ResetPlayerAndEffects();
+        if (encounter != null)
+        {
+            encounter.RestartEncounter();
+        }
+    }
+
+    // Retry after defeat: the wave the player died in starts again with a full hull, and every enemy, shot and effect
+    // left from the failed attempt is cleared. Earlier waves and their dialogue are not replayed, and the rail keeps its
+    // place (onRestart is not invoked).
+    public void RetryWave()
+    {
+        ResetPlayerAndEffects();
+        if (encounter != null)
+        {
+            encounter.RetryCurrentWave();
+        }
+    }
+
+    private void ResetPlayerAndEffects()
+    {
         if (fx != null)
         {
             fx.ClearAll();
@@ -152,10 +189,6 @@ public class EncounterTestHarness : MonoBehaviour
         if (playerHealth != null)
         {
             playerHealth.ResetHealth();
-        }
-        if (encounter != null)
-        {
-            encounter.RestartEncounter();
         }
     }
 }

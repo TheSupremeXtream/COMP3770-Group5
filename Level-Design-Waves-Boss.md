@@ -684,6 +684,14 @@ resumes or on restart. Ronit's wave 1 line showed a literal `[name]`; it now use
 The level's dialogue canvas was copied from Debriefing, and its `Background` image (the room picture) is switched off
 in the level. While it was on, it covered the gameplay.
 
+**Retry after defeat:** when the ship is destroyed, **R** retries the wave the player died in (the defeat screen says
+"R retry wave N"). The retry clears every enemy and shot, restores full hull (special ammo refills too, as on restart)
+and puts the tallies back to where that wave began. Earlier waves and their dialogue are not replayed, and the rail
+keeps its place. Dying in the boss fight retries the boss. R at any other time (gameplay, dialogue, level cleared) is
+still the full restart. The ship respawns at its start position relative to the rail rig (`TestPlayerShip` stores its
+local start). It used to store a world position, so after a retry the ship landed behind the camera, outside the
+boundary walls, and could not move back up.
+
 Tests: wave-only tests (`IntegratedDemoTests`, `AudioMixTests`) switch the director off for the test only, and check
 the enemy count the scene's waves configure (63 with the boss, not 45). `DialogueFlowTests` plays the whole flow from
 TitleScreen, typing into the name field: with a custom name and with a blank name (Johnson). It checks that each

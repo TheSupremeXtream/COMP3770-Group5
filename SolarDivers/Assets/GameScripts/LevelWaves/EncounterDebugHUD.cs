@@ -80,6 +80,7 @@ public class EncounterDebugHUD : MonoBehaviour
     public bool DebugVisible => showDebugCounters;
     public bool ResultVisible => resultPanel != null && resultPanel.activeSelf;
     public string ResultTitle => resultTitle != null ? resultTitle.text : "";
+    public string ResultBody => resultBody != null ? resultBody.text : "";
     public string ObjectiveShown => objectiveText != null ? objective : "";
     public string BannerShown => bannerText != null && bannerText.gameObject.activeSelf ? bannerText.text : "";
     public float DamageFlashAlpha => edgeFlash != null ? edgeFlash.color.a : 0f;
@@ -325,7 +326,8 @@ public class EncounterDebugHUD : MonoBehaviour
             resultBody.text =
                 $"Reached wave   {encounter.CurrentWaveIndex + 1} / {encounter.WaveCount}\n" +
                 $"Destroyed   {encounter.DestroyedCount}\n" +
-                $"Escaped   {encounter.EscapedCount}" + restart;
+                $"Escaped   {encounter.EscapedCount}" +
+                $"\n\n<color=#FFFFFF><b>R</b></color>  <color=#B8C6D8>retry wave {encounter.CurrentWaveIndex + 1}</color>";
         }
         // Fit the panel to its text so short results do not leave an empty box.
         resultRect.sizeDelta = new Vector2(820f, 132f + resultBody.preferredHeight + 40f);

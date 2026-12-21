@@ -219,7 +219,48 @@ public class WaveEncounter : MonoBehaviour
         StartEncounter();
     }
 
-    // Stops the encounter coroutine, destroys all tracked enemies, 
+    // Tallies as they were when each wave began (before its delay), so a retry can put them back.
+    private struct WaveStartTally
+    {
+        public bool recorded;
+        public int spawned, destroyed, escaped, timedOut;
+        public float elapsed;
+    }
+    private WaveStartTally[] waveStartTallies = new WaveStartTally[0];
+
+    // Retries one wave (e.g. after the player is defeated in it): removes every enemy still flying, puts the tallies back
+    // to how they were when that wave began, and runs the encounter again from that wave. Earlier waves (and anything
+    // listening to their onWaveCleared, such as between-wave dialogue) are not replayed.
+    public void RetryWave(int waveIndex)
+    {
+        if (waves == null || waves.Count == 0)
+        {
+            StartEncounter();
+            return;
+        }
+        waveIndex = Mathf.Clamp(waveIndex, 0, waves.Count - 1);
+        Debug.Log($"[WaveEncounter] Retrying wave {waveIndex + 1}/{waves.Count}.", this);
+        StopEncounter();
+        if (waveIndex < waveStartTallies.Length && waveStartTallies[waveIndex].recorded)
+        {
+            WaveStartTally t = waveStartTallies[waveIndex];
+            SpawnedCount = t.spawned;
+            DestroyedCount = t.destroyed;
+            EscapedCount = t.escaped;
+            TimedOutCount = t.timedOut;
+            ElapsedTime = t.elapsed;
+        }
+        StateTimer = 0f;
+        runRoutine = StartCoroutine(RunEncounter(waveIndex));
+    }
+
+    // Retries the wave the encounter is on (or failed in).
+    public void RetryCurrentWave()
+    {
+        RetryWave(Mathf.Max(0, CurrentWaveIndex));
+    }
+
+    // Stops the encounter coroutine, destroys all tracked enemies,
     // clears the active enemy list, and returns the encounter to Idle.
     public void StopEncounter()
     {
@@ -273,6 +314,7 @@ public class WaveEncounter : MonoBehaviour
         ConfigErrorCount = 0;
         StateTimer = 0f;
         ElapsedTime = 0f;
+        waveStartTallies = new WaveStartTally[waves != null ? waves.Count : 0];
     }
 
     // Checks the configured waves for missing prefabs or other issues, and logs errors/warnings.
@@ -352,12 +394,21 @@ public class WaveEncounter : MonoBehaviour
 
     // Runs the encounter by spawning each wave in sequence, waiting for them to clear, and finishing the encounter.
     // Main coroutine that controls the encounter flow. It handles wave timing, spawning, and clearing.
-    private IEnumerator RunEncounter()
+    private IEnumerator RunEncounter(int firstWave = 0)
     {
-        for (int w = 0; w < waves.Count; w++)
+        if (waveStartTallies.Length != waves.Count)
+        {
+            System.Array.Resize(ref waveStartTallies, waves.Count);
+        }
+        for (int w = firstWave; w < waves.Count; w++)
         {
             CurrentWaveIndex = w;
             EnemyWave wave = waves[w];
+            waveStartTallies[w] = new WaveStartTally
+            {
+                recorded = true, spawned = SpawnedCount, destroyed = DestroyedCount, escaped = EscapedCount,
+                timedOut = TimedOutCount, elapsed = ElapsedTime
+            };
 
             // Validate the wave before starting it. If it has no valid prefabs or zero enemies, log an error and skip it.
             if (wave == null || !HasAnyPrefab(wave) || wave.TotalEnemies <= 0)
