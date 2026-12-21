@@ -191,7 +191,7 @@ public class CombatTests
         // The player strafes right at a steady 6 units/s while the burst is aimed.
         float end = Time.time + 2.5f;
         Vector3 predicted = Vector3.zero, playerAtPrediction = Vector3.zero;
-        while (Time.time < end && !shooter.HasFired)
+        while (Time.time < end)
         {
             player.position += Vector3.right * (6f * Time.deltaTime);
             yield return null;

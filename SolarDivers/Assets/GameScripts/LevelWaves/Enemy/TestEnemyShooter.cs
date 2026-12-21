@@ -27,7 +27,6 @@ public class TestEnemyShooter : MonoBehaviour, IWaveSpawnReceiver
     [SerializeField] private float aimLineLength = 16f;
 
     private TestShooterRole role;
-    private bool fired;
     private bool charging;
     private bool locked;
     private float timer;
@@ -47,7 +46,6 @@ public class TestEnemyShooter : MonoBehaviour, IWaveSpawnReceiver
     public TestShooterRole Role => role;
     public bool Armed => role != TestShooterRole.None;
     public bool IsCharging => charging;
-    public bool HasFired => fired;
     public int ShotsPerBurst => shotsPerBurst;
     public float TelegraphSeconds => telegraphSeconds;
 
@@ -60,7 +58,7 @@ public class TestEnemyShooter : MonoBehaviour, IWaveSpawnReceiver
     void OnEnable()
     {
         role = TestShooterRole.None;
-        fired = charging = locked = false;
+        charging = locked = false;
         timer = 0f;
         shotsLeft = 0;
         attackId = 0;
@@ -141,7 +139,7 @@ public class TestEnemyShooter : MonoBehaviour, IWaveSpawnReceiver
     void Update()
     {
         TestAttackDirector director = TestAttackDirector.Active;
-        if (role == TestShooterRole.None || fired || director == null || muzzle == null)
+        if (role == TestShooterRole.None || director == null || muzzle == null)
         {
             return;
         }
@@ -204,7 +202,6 @@ public class TestEnemyShooter : MonoBehaviour, IWaveSpawnReceiver
 
     private void Finish()
     {
-        fired = true;
         charging = false;
         HideTelegraph();
     }

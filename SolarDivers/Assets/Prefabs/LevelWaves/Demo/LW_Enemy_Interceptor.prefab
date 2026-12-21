@@ -195,7 +195,7 @@ ParticleSystem:
         m_RotationOrder: 4
     startSizeY:
       serializedVersion: 3
-      minMaxState: 0
+      minMaxState: 3
       scalar: 1
       minScalar: 1
       maxCurve:
@@ -212,7 +212,7 @@ ParticleSystem:
         m_RotationOrder: 4
     startSizeZ:
       serializedVersion: 3
-      minMaxState: 0
+      minMaxState: 3
       scalar: 1
       minScalar: 1
       maxCurve:
@@ -2374,7 +2374,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: SolarDivers.LevelWaves::TestEnemyMover
   enemyClass: 2
   pattern: 1
-  speed: 4
+  speed: 7
   acceleration: 5
   turnRate: 150
   turnAcceleration: 450
@@ -2390,6 +2390,7 @@ MonoBehaviour:
   laneLimitX: 8
   maxLifetime: 16
   halfWidth: 0.6
+  separation: 0.6
 --- !u!114 &2112415510979446241
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2402,7 +2403,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 96e3b197a27962f4db4da872861f58f0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: SolarDivers.LevelWaves::TestEnemyHealth
-  maxHealth: 10
+  maxHealth: 30
   visualRoot: {fileID: 1308117793700889416}
   hitFlashSeconds: 0.07
   explosionScale: 0.8
