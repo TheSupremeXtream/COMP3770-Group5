@@ -37,7 +37,19 @@ public class IntegratedDemoTests
         yield return UnityEditor.SceneManagement.EditorSceneManager.LoadSceneAsyncInPlayMode(DemoPath, new LoadSceneParameters(LoadSceneMode.Additive));
         scene = LevelWavesTestScenes.Newest(DemoPath);
         Assert.IsTrue(scene.isLoaded, "Integrated demo scene did not load");
+        LevelWavesTestScenes.BypassWaveDialogue(scene); // these tests cover the waves only
         yield return null;
+    }
+
+    // Every enemy the scene's waves are configured to spawn (all of them use TestEnemyMover, the boss included).
+    private static int ExpectedEnemies(WaveEncounter encounter)
+    {
+        int total = 0;
+        foreach (EnemyWave wave in encounter.Waves)
+        {
+            total += wave.TotalEnemies;
+        }
+        return total;
     }
 
     private T Find<T>() where T : Component
@@ -203,9 +215,14 @@ public class IntegratedDemoTests
         }
         Time.timeScale = 1f;
         Assert.IsTrue(encounter.IsCompleted, "Demo encounter did not complete");
-        CollectionAssert.AreEqual(new[] { 0, 1, 2 }, started);
+        var allWaves = new List<int>();
+        for (int w = 0; w < encounter.WaveCount; w++)
+        {
+            allWaves.Add(w);
+        }
+        CollectionAssert.AreEqual(allWaves, started, "Every wave (boss included) starts once, in order");
         Assert.AreEqual(1, completions, "Completion must fire exactly once");
-        Assert.AreEqual(45, encounter.SpawnedCount);
+        Assert.AreEqual(ExpectedEnemies(encounter), encounter.SpawnedCount, "Spawned what the scene's waves configure");
         Assert.AreEqual(encounter.SpawnedCount, encounter.EscapedCount + encounter.DestroyedCount);
         Assert.AreEqual(0, encounter.TimedOutCount, "Every enemy should leave on its own");
         yield return WaitGame(1f);
@@ -312,7 +329,7 @@ public class IntegratedDemoTests
         float travelled = rail.Travelled;
         Debug.Log($"[Demo] Rail moved {travelled:F0} units; {seen.Count} enemies; widest |x| {worstX:F1}; escaped {encounter.EscapedCount}, timed out {encounter.TimedOutCount}");
         Assert.IsTrue(encounter.IsCompleted, "Encounter should still finish with the rig moving");
-        Assert.AreEqual(45, seen.Count);
+        Assert.AreEqual(ExpectedEnemies(encounter), seen.Count, "Saw every enemy the scene's waves configure");
         Assert.AreEqual(0, encounter.TimedOutCount, "No enemy got stuck when the rig moved");
         Assert.LessOrEqual(worstX, 12f);
         Assert.Greater(travelled, 100f, "The rig really moved");

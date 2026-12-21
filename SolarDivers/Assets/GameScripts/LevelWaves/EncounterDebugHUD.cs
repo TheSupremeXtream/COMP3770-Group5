@@ -98,6 +98,22 @@ public class EncounterDebugHUD : MonoBehaviour
     private Text missileAmmoText;
     private int lastMissileAmmo = -1;
 
+    private GameObject controlsPanelObject;
+    private bool controlsVisible = true;
+
+    /// <summary>True while the bottom-left controls bar is showing.</summary>
+    public bool ControlsVisible => controlsPanelObject != null && controlsPanelObject.activeSelf;
+
+    /// <summary>Shows or hides only the bottom-left controls bar (e.g. hidden while dialogue is open).</summary>
+    public void SetControlsVisible(bool visible)
+    {
+        controlsVisible = visible;
+        if (controlsPanelObject != null)
+        {
+            controlsPanelObject.SetActive(visible);
+        }
+    }
+
     public void SetDebugVisible(bool visible)
     {
         showDebugCounters = visible;
@@ -489,6 +505,8 @@ public class EncounterDebugHUD : MonoBehaviour
                                              Keys("R", "restart") + "     " + Keys("Tab", "debug"),
             28, TextAnchor.MiddleLeft, TextColour, new Vector2(22f, -7f), new Vector2(1400f, 44f));
         controlsPanel.sizeDelta = new Vector2(controls.preferredWidth + 44f, 58f);
+        controlsPanelObject = controlsPanel.gameObject;
+        controlsPanelObject.SetActive(controlsVisible);
 
         // Top-right debug counters.
         RectTransform dbg = Panel(root, "DebugPanel", new Vector2(1f, 1f), new Vector2(-32f, -28f), new Vector2(390f, 318f), PanelColour);

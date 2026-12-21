@@ -25,7 +25,7 @@ MonoBehaviour:
     voiceBlip: {fileID: 0}
   - speakerName: '{PLAYER_NAME}'
     portrait: {fileID: -7881414284890356871, guid: 135b0b4f2935ebb44ae684de1c2dc3e4, type: 3}
-    text: Approaching the target. This is Earth Federation Major [name] of the Solar Divers, do you copy?
+    text: Approaching the target. This is Earth Federation Major {PLAYER_NAME} of the Solar Divers, do you copy?
     voiceBlip: {fileID: 0}
   - speakerName: Earth Agent
     portrait: {fileID: 0}

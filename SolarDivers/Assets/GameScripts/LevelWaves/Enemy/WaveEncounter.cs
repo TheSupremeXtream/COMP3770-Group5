@@ -148,6 +148,10 @@ public class WaveEncounter : MonoBehaviour
     // This timer continues even if the encounter is paused or fails.
     public float ElapsedTime { get; private set; }
 
+    // Set from an onWaveCleared listener (e.g. between-wave dialogue): while true, the encounter waits before starting
+    // the next wave, or before completing after the last one. Start/Stop/Restart clear it.
+    public bool HoldAfterWave { get; set; }
+
     // The configured waves (read-only list; the waves themselves can be tuned from code, e.g. by a scene builder).
     public IReadOnlyList<EnemyWave> Waves => waves;
 
@@ -232,6 +236,7 @@ public class WaveEncounter : MonoBehaviour
             }
         }
         activeEnemies.Clear();
+        HoldAfterWave = false;
         State = EncounterState.Idle;
     }
 
@@ -387,6 +392,10 @@ public class WaveEncounter : MonoBehaviour
 
             Debug.Log($"[WaveEncounter] Wave {w + 1}/{waves.Count} cleared. Totals so far - destroyed: {DestroyedCount}, escaped: {EscapedCount}, timed out: {TimedOutCount}.", this);
             onWaveCleared.Invoke(w);
+            while (HoldAfterWave)
+            {
+                yield return null;
+            }
         }
         CompleteEncounter();
     }
