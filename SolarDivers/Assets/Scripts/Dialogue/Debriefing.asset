@@ -1,0 +1,305 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c98a3e5e6965734b9119488fe229444, type: 3}
+  m_Name: Debriefing
+  m_EditorClassIdentifier: Assembly-CSharp::GameFlow.Dialogue.DialogueSequence
+  pauseGameplay: 1
+  nextSceneOnComplete: 
+  lines:
+  - speakerName: 
+    portrait: {fileID: 0}
+    text: '*At the L3 orbital station*  '
+    voiceBlip: {fileID: 0}
+  - speakerName: Admiral
+    portrait: {fileID: -8585764286475924476, guid: 79ba8d7b76523f04c9c90264e5b1afa2, type: 3}
+    text: Congratulations on completing your mission. I expect no less of our elite fighting force.
+    voiceBlip: {fileID: 0}
+  - speakerName: Uzuki
+    portrait: {fileID: 7335879582649603809, guid: cbb409ffc8846a344b157e4370dabe53, type: 3}
+    text: Oh you flatter us, sir. Really.
+    voiceBlip: {fileID: 0}
+  - speakerName: Rear Admiral Vandham
+    portrait: {fileID: -8585764286475924476, guid: 79ba8d7b76523f04c9c90264e5b1afa2, type: 3}
+    text: Always in bright spirits, aren't you?
+    voiceBlip: {fileID: 0}
+  - speakerName: Darell
+    portrait: {fileID: -6186425702707735732, guid: 6f5bdca9ff5e5114cb94a3fb78dfedf3, type: 3}
+    text: Perhaps a bit too bright.
+    voiceBlip: {fileID: 0}
+  - speakerName: Darell
+    portrait: {fileID: -6186425702707735732, guid: 6f5bdca9ff5e5114cb94a3fb78dfedf3, type: 3}
+    text: Anyway, that was not an easy mission, sir. Took a good couple of nicks. Mechanics were not happy.
+    voiceBlip: {fileID: 0}
+  - speakerName: Sinclair
+    portrait: {fileID: 187412967333327278, guid: b3688cf279544184094deccb0474f267, type: 3}
+    text: They're always calling us reckless. Nothing new there.
+    voiceBlip: {fileID: 0}
+  - speakerName: Darell
+    portrait: {fileID: -6186425702707735732, guid: 6f5bdca9ff5e5114cb94a3fb78dfedf3, type: 3}
+    text: Still hurts to bring harm to them.
+    voiceBlip: {fileID: 0}
+  - speakerName: Rear Admiral Vandham
+    portrait: {fileID: -8585764286475924476, guid: 79ba8d7b76523f04c9c90264e5b1afa2, type: 3}
+    text: They kept you all safe. For all intents and purposes, that's what matters.
+    voiceBlip: {fileID: 0}
+  - speakerName: 
+    portrait: {fileID: 0}
+    text: '*Door opens*'
+    voiceBlip: {fileID: 8300000, guid: c02442615f5f66347aac387808dd752d, type: 3}
+  - speakerName: '{PLAYER_NAME}'
+    portrait: {fileID: -7881414284890356871, guid: 135b0b4f2935ebb44ae684de1c2dc3e4, type: 3}
+    text: Major {PLAYER_NAME}, reporting for duty.
+    voiceBlip: {fileID: 0}
+  - speakerName: Bowman
+    portrait: {fileID: 1232333634699902141, guid: 9472d06796505be43a4a1e8922f1b1b3, type: 3}
+    text: Second Captain Bowman, reporting for duty.
+    voiceBlip: {fileID: 0}
+  - speakerName: '{PLAYER_NAME}'
+    portrait: {fileID: -7881414284890356871, guid: 135b0b4f2935ebb44ae684de1c2dc3e4, type: 3}
+    text: We have successfully escorted the PO, as you requested, sir. Doctors have cleared her of any and all injuries.
+    voiceBlip: {fileID: 0}
+  - speakerName: Rear Admiral Vandham
+    portrait: {fileID: -8585764286475924476, guid: 79ba8d7b76523f04c9c90264e5b1afa2, type: 3}
+    text: Perfect. I am Earth Federation Rear Admiral Vandham. This is my frigate. I hope my personnel have not caused you any trouble.
+    voiceBlip: {fileID: 0}
+  - speakerName: Eleanora
+    portrait: {fileID: 4073024219561565837, guid: 981f76def7ba69b4e9f3f6148e062842, type: 3}
+    text: I am Psychic Operations Unit 117, but my friends call me Eleanora. Your personnel have been most accommodating even before I boarded this ship.
+    voiceBlip: {fileID: 0}
+  - speakerName: Rear Admiral Vandham
+    portrait: {fileID: -8585764286475924476, guid: 79ba8d7b76523f04c9c90264e5b1afa2, type: 3}
+    text: That is good to know.
+    voiceBlip: {fileID: 0}
+  - speakerName: Sinclair
+    portrait: {fileID: 187412967333327278, guid: b3688cf279544184094deccb0474f267, type: 3}
+    text: Wait, you're telling us we went through all this trouble for a Psy Cop?
+    voiceBlip: {fileID: 0}
+  - speakerName: Darell
+    portrait: {fileID: -6186425702707735732, guid: 6f5bdca9ff5e5114cb94a3fb78dfedf3, type: 3}
+    text: I'm as apprehensive as you are but please calm down.
+    voiceBlip: {fileID: 0}
+  - speakerName: Rear Admiral Vandham
+    portrait: {fileID: -8585764286475924476, guid: 79ba8d7b76523f04c9c90264e5b1afa2, type: 3}
+    text: 'Both of you, do you think your rank allows you such disrespect? '
+    voiceBlip: {fileID: 0}
+  - speakerName: Eleanora
+    portrait: {fileID: 4073024219561565837, guid: 981f76def7ba69b4e9f3f6148e062842, type: 3}
+    text: 'Thank you for your concern, Admiral, but it''s fine. In fact, I understand your apprehension, and I accept any questions you put forth. '
+    voiceBlip: {fileID: 0}
+  - speakerName: Eleanora
+    portrait: {fileID: 4073024219561565837, guid: 981f76def7ba69b4e9f3f6148e062842, type: 3}
+    text: 'But firstly, for the sake of this mission, PsyOps and the Ministry of Naval Operations must put aside our differences. The fate of the planet is at stake. '
+    voiceBlip: {fileID: 0}
+  - speakerName: Uzuki
+    portrait: {fileID: 7335879582649603809, guid: cbb409ffc8846a344b157e4370dabe53, type: 3}
+    text: 'That''s good to know. Since we gotta work together and you''ve already introduced yourself, we should break the ice and introduce ourselves as well. '
+    voiceBlip: {fileID: 0}
+  - speakerName: Uzuki
+    portrait: {fileID: 7335879582649603809, guid: cbb409ffc8846a344b157e4370dabe53, type: 3}
+    text: 'I''m Minori Uzuki. Your humble Second Lieutenant of nice team of ours! '
+    voiceBlip: {fileID: 0}
+  - speakerName: Sinclair
+    portrait: {fileID: 187412967333327278, guid: b3688cf279544184094deccb0474f267, type: 3}
+    text: ...Jonah Sinclair, First Lieutenant.
+    voiceBlip: {fileID: 0}
+  - speakerName: Bowman
+    portrait: {fileID: 1232333634699902141, guid: 9472d06796505be43a4a1e8922f1b1b3, type: 3}
+    text: Chris Bowman, Second Captain.
+    voiceBlip: {fileID: 0}
+  - speakerName: Darell
+    portrait: {fileID: -6186425702707735732, guid: 6f5bdca9ff5e5114cb94a3fb78dfedf3, type: 3}
+    text: And I am Gemma Darell, First Captain.
+    voiceBlip: {fileID: 0}
+  - speakerName: Darell
+    portrait: {fileID: -6186425702707735732, guid: 6f5bdca9ff5e5114cb94a3fb78dfedf3, type: 3}
+    text: The Solar Divers are generally considered a mostly competent team, rest assured. Your safety is our top priority, even with the apprehension.
+    voiceBlip: {fileID: 0}
+  - speakerName: Uzuki
+    portrait: {fileID: 7335879582649603809, guid: cbb409ffc8846a344b157e4370dabe53, type: 3}
+    text: '"Mostly competent" boldly understates it. We wouldn''t be assigned this mission if not for our splendid reputation.'
+    voiceBlip: {fileID: 0}
+  - speakerName: Darell
+    portrait: {fileID: -6186425702707735732, guid: 6f5bdca9ff5e5114cb94a3fb78dfedf3, type: 3}
+    text: So where did that "humbleness" of yours go?
+    voiceBlip: {fileID: 0}
+  - speakerName: Uzuki
+    portrait: {fileID: 7335879582649603809, guid: cbb409ffc8846a344b157e4370dabe53, type: 3}
+    text: What do you mean?
+    voiceBlip: {fileID: 0}
+  - speakerName: Darell
+    portrait: {fileID: -6186425702707735732, guid: 6f5bdca9ff5e5114cb94a3fb78dfedf3, type: 3}
+    text: '*Sigh* You wouldn''t know modesty even if it hit you in the head.'
+    voiceBlip: {fileID: 0}
+  - speakerName: Eleanora
+    portrait: {fileID: 4073024219561565837, guid: 981f76def7ba69b4e9f3f6148e062842, type: 3}
+    text: You two seem close.
+    voiceBlip: {fileID: 0}
+  - speakerName: Bowman
+    portrait: {fileID: 1232333634699902141, guid: 9472d06796505be43a4a1e8922f1b1b3, type: 3}
+    text: Please don't egg them on.
+    voiceBlip: {fileID: 0}
+  - speakerName: Uzuki
+    portrait: {fileID: 7335879582649603809, guid: cbb409ffc8846a344b157e4370dabe53, type: 3}
+    text: Oh yeah, Gem and I go way back. We've been practically joined to the hip since cadet school.
+    voiceBlip: {fileID: 0}
+  - speakerName: Darell
+    portrait: {fileID: -6186425702707735732, guid: 6f5bdca9ff5e5114cb94a3fb78dfedf3, type: 3}
+    text: More like handcuffed. I still question who in their right mind promoted you to this post.
+    voiceBlip: {fileID: 0}
+  - speakerName: Uzuki
+    portrait: {fileID: 7335879582649603809, guid: cbb409ffc8846a344b157e4370dabe53, type: 3}
+    text: Rude. And you say that as if you didn't personally attend my officiation.
+    voiceBlip: {fileID: 0}
+  - speakerName: Darell
+    portrait: {fileID: -6186425702707735732, guid: 6f5bdca9ff5e5114cb94a3fb78dfedf3, type: 3}
+    text: Th-that was because of duty!
+    voiceBlip: {fileID: 0}
+  - speakerName: Uzuki
+    portrait: {fileID: 7335879582649603809, guid: cbb409ffc8846a344b157e4370dabe53, type: 3}
+    text: Nuh-uh. You-
+    voiceBlip: {fileID: 0}
+  - speakerName: Bowman
+    portrait: {fileID: 1232333634699902141, guid: 9472d06796505be43a4a1e8922f1b1b3, type: 3}
+    text: That's enough, ladies. You can do this another time. Right now, we're here to be debriefed over our mission.
+    voiceBlip: {fileID: 0}
+  - speakerName: Eleanora
+    portrait: {fileID: 4073024219561565837, guid: 981f76def7ba69b4e9f3f6148e062842, type: 3}
+    text: Right, I will get to that momentarily.
+    voiceBlip: {fileID: 0}
+  - speakerName: Sinclair
+    portrait: {fileID: 187412967333327278, guid: b3688cf279544184094deccb0474f267, type: 3}
+    text: But given that we have zero clue what this mission is about, how do we know the intelligence didn't just give you a scripted answer hiding any ulterior motives regardless.
+    voiceBlip: {fileID: 0}
+  - speakerName: Uzuki
+    portrait: {fileID: 7335879582649603809, guid: cbb409ffc8846a344b157e4370dabe53, type: 3}
+    text: Well, I highly doubt they sent us into the thrilling pits of hell if their motive was to secretly probe us. Probably far more efficient methods than that, right?
+    voiceBlip: {fileID: 0}
+  - speakerName: Eleanora
+    portrait: {fileID: 4073024219561565837, guid: 981f76def7ba69b4e9f3f6148e062842, type: 3}
+    text: I assure you, I have no ulterior motives. And let me lay out some ground rules.
+    voiceBlip: {fileID: 0}
+  - speakerName: Eleanora
+    portrait: {fileID: 4073024219561565837, guid: 981f76def7ba69b4e9f3f6148e062842, type: 3}
+    text: Under the Earth Federation Constitution, I am explicitly prohibited from probing unless given explicit consent or a court issued warrant under full transparency.
+    voiceBlip: {fileID: 0}
+  - speakerName: Eleanora
+    portrait: {fileID: 4073024219561565837, guid: 981f76def7ba69b4e9f3f6148e062842, type: 3}
+    text: Otherwise, it would be a serious breach of privacy.
+    voiceBlip: {fileID: 0}
+  - speakerName: Bowman
+    portrait: {fileID: 1232333634699902141, guid: 9472d06796505be43a4a1e8922f1b1b3, type: 3}
+    text: 'Sure as hell didn''t extend that privacy to the Martians. '
+    voiceBlip: {fileID: 0}
+  - speakerName: Eleanora
+    portrait: {fileID: 4073024219561565837, guid: 981f76def7ba69b4e9f3f6148e062842, type: 3}
+    text: Murder is a capital offense under Earth law, Captain. Yet, is that law applied to Martian combatants?
+    voiceBlip: {fileID: 0}
+  - speakerName: Bowman
+    portrait: {fileID: 1232333634699902141, guid: 9472d06796505be43a4a1e8922f1b1b3, type: 3}
+    text: We kill enemies. It is a war, after all.
+    voiceBlip: {fileID: 0}
+  - speakerName: Eleanora
+    portrait: {fileID: 4073024219561565837, guid: 981f76def7ba69b4e9f3f6148e062842, type: 3}
+    text: And I extract intelligence from enemies. Espionage is vital to war, is it not?
+    voiceBlip: {fileID: 0}
+  - speakerName: Bowman
+    portrait: {fileID: 1232333634699902141, guid: 9472d06796505be43a4a1e8922f1b1b3, type: 3}
+    text: You make a fair point but still.
+    voiceBlip: {fileID: 0}
+  - speakerName: Rear Admiral Vandham
+    portrait: {fileID: -8585764286475924476, guid: 79ba8d7b76523f04c9c90264e5b1afa2, type: 3}
+    text: Enough. Just like you told the girls, Second Captain, you can hash this out later.
+    voiceBlip: {fileID: 0}
+  - speakerName: Bowman
+    portrait: {fileID: 1232333634699902141, guid: 9472d06796505be43a4a1e8922f1b1b3, type: 3}
+    text: Understood.
+    voiceBlip: {fileID: 0}
+  - speakerName: Rear Admiral Vandham
+    portrait: {fileID: -8585764286475924476, guid: 79ba8d7b76523f04c9c90264e5b1afa2, type: 3}
+    text: Miss Eleanora, can you please explain the mission that was so important to PsyOps that it required the Office of Naval Intelligence to issue such an emergency.
+    voiceBlip: {fileID: 0}
+  - speakerName: Eleanora
+    portrait: {fileID: 4073024219561565837, guid: 981f76def7ba69b4e9f3f6148e062842, type: 3}
+    text: As you wish. We were stationed at Mars, right in the belly of the beast.
+    voiceBlip: {fileID: 0}
+  - speakerName: Eleanora
+    portrait: {fileID: 4073024219561565837, guid: 981f76def7ba69b4e9f3f6148e062842, type: 3}
+    text: We were accompanied by Martian renegades since our more Earthlike appearance would've stuck out on account of our smaller stature and non-keratinized skin.
+    voiceBlip: {fileID: 0}
+  - speakerName: Eleanora
+    portrait: {fileID: 4073024219561565837, guid: 981f76def7ba69b4e9f3f6148e062842, type: 3}
+    text: They were there to cover us while we secretly probed high intel officials. Eventually we obtained Information so vital, yet so urgent, there was no time to waste.
+    voiceBlip: {fileID: 0}
+  - speakerName: Eleanora
+    portrait: {fileID: 4073024219561565837, guid: 981f76def7ba69b4e9f3f6148e062842, type: 3}
+    text: In that rush, many of us were exposed and apprehended. I barely escaped with my own life if not for you all. For that I am forever indebted to you.
+    voiceBlip: {fileID: 0}
+  - speakerName: Uzuki
+    portrait: {fileID: 7335879582649603809, guid: cbb409ffc8846a344b157e4370dabe53, type: 3}
+    text: 'Aw, you''re more than welcome! Don''t mention it one bit. '
+    voiceBlip: {fileID: 0}
+  - speakerName: Darell
+    portrait: {fileID: -6186425702707735732, guid: 6f5bdca9ff5e5114cb94a3fb78dfedf3, type: 3}
+    text: What was the information and why was it something that couldn't have just been sent as a transmission straight to Earth in 22 minutes?
+    voiceBlip: {fileID: 0}
+  - speakerName: Eleanora
+    portrait: {fileID: 4073024219561565837, guid: 981f76def7ba69b4e9f3f6148e062842, type: 3}
+    text: Unfortunately, that is classified. What I can tell you is this. The Martians have assembled a grand armada.
+    voiceBlip: {fileID: 0}
+  - speakerName: Eleanora
+    portrait: {fileID: 4073024219561565837, guid: 981f76def7ba69b4e9f3f6148e062842, type: 3}
+    text: They plan to launch an attack on the Lagrange stations in about a year once the orbital position of Mars moves closer to those points.
+    voiceBlip: {fileID: 0}
+  - speakerName: Eleanora
+    portrait: {fileID: 4073024219561565837, guid: 981f76def7ba69b4e9f3f6148e062842, type: 3}
+    text: 'This would not only cost us heavy losses but deprive us of some of the most vital positions for Earth''s security. '
+    voiceBlip: {fileID: 0}
+  - speakerName: Eleanora
+    portrait: {fileID: 4073024219561565837, guid: 981f76def7ba69b4e9f3f6148e062842, type: 3}
+    text: Luckily, those plans have already been transmitted back to the Office of Naval Intelligence.
+    voiceBlip: {fileID: 0}
+  - speakerName: Sinclair
+    portrait: {fileID: 187412967333327278, guid: b3688cf279544184094deccb0474f267, type: 3}
+    text: So in other words, our mission is somehow unrelated to that?
+    voiceBlip: {fileID: 0}
+  - speakerName: Eleanora
+    portrait: {fileID: 4073024219561565837, guid: 981f76def7ba69b4e9f3f6148e062842, type: 3}
+    text: Not quite. The military intelligence has been delivered. But there is something I have on my person that must be physically delivered back to Earth.
+    voiceBlip: {fileID: 0}
+  - speakerName: Eleanora
+    portrait: {fileID: 4073024219561565837, guid: 981f76def7ba69b4e9f3f6148e062842, type: 3}
+    text: That something is classified but it's vital enough they're going to chase us down to the very ends of Earth for it.
+    voiceBlip: {fileID: 0}
+  - speakerName: Rear Admiral Vandham
+    portrait: {fileID: -8585764286475924476, guid: 79ba8d7b76523f04c9c90264e5b1afa2, type: 3}
+    text: I see, therefore we do not have much time to waste.
+    voiceBlip: {fileID: 0}
+  - speakerName: Darell
+    portrait: {fileID: -6186425702707735732, guid: 6f5bdca9ff5e5114cb94a3fb78dfedf3, type: 3}
+    text: But sir, our vehicles are all dinged up.
+    voiceBlip: {fileID: 0}
+  - speakerName: Uzuki
+    portrait: {fileID: 7335879582649603809, guid: cbb409ffc8846a344b157e4370dabe53, type: 3}
+    text: And I'm pretty beat, too.
+    voiceBlip: {fileID: 0}
+  - speakerName: Eleanora
+    portrait: {fileID: 4073024219561565837, guid: 981f76def7ba69b4e9f3f6148e062842, type: 3}
+    text: I agree. We've had a long day and I highly suggest everyone rest up. We need to leave as soon as possible, especially since it's going to be a straight shot to Earth.
+    voiceBlip: {fileID: 0}
+  - speakerName: Sinclair
+    portrait: {fileID: 187412967333327278, guid: b3688cf279544184094deccb0474f267, type: 3}
+    text: Meaning we need to stock up on enough supplies as well.
+    voiceBlip: {fileID: 0}
+  - speakerName: Rear Admiral Vandham
+    portrait: {fileID: -8585764286475924476, guid: 79ba8d7b76523f04c9c90264e5b1afa2, type: 3}
+    text: I will relay that to the rest of the crew. For now, you are all dismissed for the night.
+    voiceBlip: {fileID: 0}
