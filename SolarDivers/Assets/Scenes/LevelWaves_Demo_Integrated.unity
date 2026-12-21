@@ -1889,8 +1889,8 @@ Transform:
   m_GameObject: {fileID: 785921756}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0.7071068, w: 0.7071068}
-  m_LocalPosition: {x: -0, y: -26.3, z: -1.6}
-  m_LocalScale: {x: 20, y: 20, z: 20}
+  m_LocalPosition: {x: 0, y: -51.7, z: -14.11}
+  m_LocalScale: {x: 100, y: 100, z: 100}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 1135665985}
@@ -1985,7 +1985,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 43c4e6ff654a28e40bba4708813d5b52, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MarsRotation
-  rotationSpeed: {x: 0, y: 0.25, z: 0}
+  rotationSpeed: {x: 0, y: 0.5, z: 0}
 --- !u!1 &787719056
 GameObject:
   m_ObjectHideFlags: 0
@@ -2260,6 +2260,7 @@ MonoBehaviour:
   gameplayBehavioursToPause:
   - {fileID: 6947387523043365168}
   - {fileID: 7701077261270190282}
+  hud: {fileID: 0}
   nextSceneName: DebriefingScene
   fadeDuration: 0.5
 --- !u!4 &1118715162

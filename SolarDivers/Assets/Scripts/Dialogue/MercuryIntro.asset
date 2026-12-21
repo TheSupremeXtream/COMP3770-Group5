@@ -1,0 +1,105 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c98a3e5e6965734b9119488fe229444, type: 3}
+  m_Name: MercuryIntro
+  m_EditorClassIdentifier: Assembly-CSharp::GameFlow.Dialogue.DialogueSequence
+  pauseGameplay: 1
+  nextSceneOnComplete: 
+  lines:
+  - speakerName: Rear Admiral Vandham
+    portrait: {fileID: -8585764286475924476, guid: 79ba8d7b76523f04c9c90264e5b1afa2, type: 3}
+    text: Good choice on taking Mercury. Slower but steadier is your safest bet to getting back to the Earth-Moon system in a timely manner, over.
+    voiceBlip: {fileID: 0}
+  - speakerName: '{PLAYER_NAME}'
+    portrait: {fileID: -7881414284890356871, guid: 135b0b4f2935ebb44ae684de1c2dc3e4, type: 3}
+    text: Affirmative, sir. While we must arrive at our destination in haste, there's no point in being reckless, over.
+    voiceBlip: {fileID: 0}
+  - speakerName: Rear Admiral Vandham
+    portrait: {fileID: -8585764286475924476, guid: 79ba8d7b76523f04c9c90264e5b1afa2, type: 3}
+    text: I agree. However, I must inform that from here on out, the speed of light will delay all our transmissions.
+    voiceBlip: {fileID: 0}
+  - speakerName: Rear Admiral Vandham
+    portrait: {fileID: -8585764286475924476, guid: 79ba8d7b76523f04c9c90264e5b1afa2, type: 3}
+    text: Therefore,  every transmission is to be sent and received in the form of a message, over.
+    voiceBlip: {fileID: 0}
+  - speakerName: '{PLAYER_NAME}'
+    portrait: {fileID: -7881414284890356871, guid: 135b0b4f2935ebb44ae684de1c2dc3e4, type: 3}
+    text: Copy that.
+    voiceBlip: {fileID: 0}
+  - speakerName: Rear Admiral Vandham
+    portrait: {fileID: -8585764286475924476, guid: 79ba8d7b76523f04c9c90264e5b1afa2, type: 3}
+    text: Your first destination will be for the planet Mercury.
+    voiceBlip: {fileID: 0}
+  - speakerName: Rear Admiral Vandham
+    portrait: {fileID: -8585764286475924476, guid: 79ba8d7b76523f04c9c90264e5b1afa2, type: 3}
+    text: Your current objective is to dive into the planet's gravity well while burning your thrusters for one full rotation, until your trajectory is aimed firmly towards the Planet Venus.
+    voiceBlip: {fileID: 0}
+  - speakerName: Uzuki
+    portrait: {fileID: 7335879582649603809, guid: cbb409ffc8846a344b157e4370dabe53, type: 3}
+    text: A classic Oberth maneuver!
+    voiceBlip: {fileID: 0}
+  - speakerName: Eleanora
+    portrait: {fileID: 4073024219561565837, guid: 981f76def7ba69b4e9f3f6148e062842, type: 3}
+    text: Make sure to keep the acceleration low. My body isn't used to high G forces.
+    voiceBlip: {fileID: 0}
+  - speakerName: '{PLAYER_NAME}'
+    portrait: {fileID: -7881414284890356871, guid: 135b0b4f2935ebb44ae684de1c2dc3e4, type: 3}
+    text: ' Understood. We''ll be keeping accelerations to only 0.1G.'
+    voiceBlip: {fileID: 0}
+  - speakerName: Uzuki
+    portrait: {fileID: 7335879582649603809, guid: cbb409ffc8846a344b157e4370dabe53, type: 3}
+    text: Roughly equivalent to the Moon!
+    voiceBlip: {fileID: 0}
+  - speakerName: Rear Admiral Vandham
+    portrait: {fileID: -8585764286475924476, guid: 79ba8d7b76523f04c9c90264e5b1afa2, type: 3}
+    text: I have sent the route to your guidance computers. The planet should be within your line of sight.
+    voiceBlip: {fileID: 0}
+  - speakerName: Sinclair
+    portrait: {fileID: 187412967333327278, guid: b3688cf279544184094deccb0474f267, type: 3}
+    text: Guidance computer has received the designated flight path, over.
+    voiceBlip: {fileID: 0}
+  - speakerName: Darell
+    portrait: {fileID: -6186425702707735732, guid: 6f5bdca9ff5e5114cb94a3fb78dfedf3, type: 3}
+    text: Can confirm, over.
+    voiceBlip: {fileID: 0}
+  - speakerName: Rear Admiral Vandham
+    portrait: {fileID: -8585764286475924476, guid: 79ba8d7b76523f04c9c90264e5b1afa2, type: 3}
+    text: And with that, Solar Divers, Godspe-...
+    voiceBlip: {fileID: 0}
+  - speakerName: Bowman
+    portrait: {fileID: 1232333634699902141, guid: 9472d06796505be43a4a1e8922f1b1b3, type: 3}
+    text: 'Admiral? Do you copy? '
+    voiceBlip: {fileID: 0}
+  - speakerName: Marchioness of Elysium
+    portrait: {fileID: 4078011177071805689, guid: 8b8fb6f187eea9243ac0ca54028bf227, type: 3}
+    text: 'This is the Marchioness of Elysium. For the crime of violating Martian orbital space, I order thee trespassers. Surrender or perish! '
+    voiceBlip: {fileID: 0}
+  - speakerName: Uzuki
+    portrait: {fileID: 7335879582649603809, guid: cbb409ffc8846a344b157e4370dabe53, type: 3}
+    text: How about you blow those orders up where the sun don't shine, Martian-whatever.
+    voiceBlip: {fileID: 0}
+  - speakerName: Darell
+    portrait: {fileID: -6186425702707735732, guid: 6f5bdca9ff5e5114cb94a3fb78dfedf3, type: 3}
+    text: UZUKI!!!
+    voiceBlip: {fileID: 0}
+  - speakerName: Marchioness of Elysium
+    portrait: {fileID: 4078011177071805689, guid: 8b8fb6f187eea9243ac0ca54028bf227, type: 3}
+    text: ...
+    voiceBlip: {fileID: 0}
+  - speakerName: Marchioness of Elysium
+    portrait: {fileID: 4078011177071805689, guid: 8b8fb6f187eea9243ac0ca54028bf227, type: 3}
+    text: I see.
+    voiceBlip: {fileID: 0}
+  - speakerName: Marchioness of Elysium
+    portrait: {fileID: 4078011177071805689, guid: 8b8fb6f187eea9243ac0ca54028bf227, type: 3}
+    text: Legionnaires, move out and crush them. Your orders are to make them perish!
+    voiceBlip: {fileID: 0}

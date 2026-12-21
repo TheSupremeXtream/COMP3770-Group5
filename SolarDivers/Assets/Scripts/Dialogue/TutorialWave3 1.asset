@@ -31,7 +31,15 @@ MonoBehaviour:
     portrait: {fileID: 0}
     text: (Meanwhile)
     voiceBlip: {fileID: 0}
-  - speakerName: Marchioness
+  - speakerName: Marchioness of Elysium
     portrait: {fileID: 4078011177071805689, guid: 8b8fb6f187eea9243ac0ca54028bf227, type: 3}
-    text: This is the Marchioness of Elysium to the Emperor. The target has escaped the gravity well. Requesting emergency authorization to pursue and neutralize the great enemies of our nation. Ave victoriam.
+    text: This is the Marchioness of Elysium to the Emperor. The target has escaped the gravity well.
+    voiceBlip: {fileID: 0}
+  - speakerName: Marchioness of Elysium
+    portrait: {fileID: 4078011177071805689, guid: 8b8fb6f187eea9243ac0ca54028bf227, type: 3}
+    text: Requesting emergency authorization to pursue and neutralize the great enemies of our nation.
+    voiceBlip: {fileID: 0}
+  - speakerName: Marchioness of Elysium
+    portrait: {fileID: 4078011177071805689, guid: 8b8fb6f187eea9243ac0ca54028bf227, type: 3}
+    text: ' Ave victoriam.'
     voiceBlip: {fileID: 0}
