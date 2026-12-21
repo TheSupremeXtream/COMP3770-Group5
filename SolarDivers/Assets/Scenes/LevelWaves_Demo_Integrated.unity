@@ -6475,7 +6475,7 @@ MonoBehaviour:
   minimumScale: 0.6
   damageFlash: 1
   missionTitle: Mars Orbit Breakout
-  objective: Survive the Martioness' patrols.
+  objective: 
   clearedTitle: ROUTE CLEAR
   clearedMessage: '<color=#B8C6D8>Next: the frigate (boss encounter not built yet)</color>'
   playerObject: {fileID: 6555808402691593192}

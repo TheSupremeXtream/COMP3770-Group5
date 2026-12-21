@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c98a3e5e6965734b9119488fe229444, type: 3}
+  m_Name: TutorialWave3 1
+  m_EditorClassIdentifier: Assembly-CSharp::GameFlow.Dialogue.DialogueSequence
+  pauseGameplay: 1
+  nextSceneOnComplete: 
+  lines:
+  - speakerName: '{PLAYER_NAME}'
+    portrait: {fileID: -7881414284890356871, guid: 135b0b4f2935ebb44ae684de1c2dc3e4, type: 3}
+    text: This is Earth Federation Major {PLAYER_NAME} to Admiral Vandham, do you copy?
+    voiceBlip: {fileID: 0}
+  - speakerName: Rear Admiral Vandham
+    portrait: {fileID: -8585764286475924476, guid: 79ba8d7b76523f04c9c90264e5b1afa2, type: 3}
+    text: Affirmative, Major. Have you secured Earth Federation PO Unit 117?
+    voiceBlip: {fileID: 0}
+  - speakerName: '{PLAYER_NAME}'
+    portrait: {fileID: -7881414284890356871, guid: 135b0b4f2935ebb44ae684de1c2dc3e4, type: 3}
+    text: Affirmative. We are now leaving Martian orbital space, headed right for L3.
+    voiceBlip: {fileID: 0}
+  - speakerName: 
+    portrait: {fileID: 0}
+    text: (Meanwhile)
+    voiceBlip: {fileID: 0}
+  - speakerName: Marchioness
+    portrait: {fileID: 4078011177071805689, guid: 8b8fb6f187eea9243ac0ca54028bf227, type: 3}
+    text: This is the Marchioness of Elysium to the Emperor. The target has escaped the gravity well. Requesting emergency authorization to pursue and neutralize the great enemies of our nation. Ave victoriam.
+    voiceBlip: {fileID: 0}
