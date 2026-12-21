@@ -50,6 +50,8 @@ public class TestPlayerShip : MonoBehaviour
     [SerializeField] private float muzzleFlashSeconds = 0.06f;
 
     private readonly List<GameObject> projectiles = new List<GameObject>();
+    // Start position relative to the parent (in the demo, the rail rig that carries the camera and the boundary walls),
+    // so a reset puts the ship back on screen wherever the rig is: a wave retry does not move the rig back.
     private Vector3 startPosition;
     private Vector3 velocity;
     private float cooldown;
@@ -79,7 +81,7 @@ public class TestPlayerShip : MonoBehaviour
     // New Awake remembers the configured plasma and missile ammunition.
     void Awake()
     {
-        startPosition = transform.position;
+        startPosition = transform.localPosition;
         startingPlasmaAmmo = plasmaAmmo;
         startingMissileAmmo = missileAmmo;
         if (muzzleFlash != null)
@@ -134,7 +136,8 @@ public class TestPlayerShip : MonoBehaviour
         {
             controller.enabled = false;
         }
-        transform.position = startPosition;
+        transform.localPosition = startPosition;
+        Physics.SyncTransforms(); // auto-sync is off: let the CharacterController and the boundary walls see the new place now
         if (controllerWasOn)
         {
             controller.enabled = true;

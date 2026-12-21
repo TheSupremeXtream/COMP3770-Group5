@@ -327,7 +327,7 @@ public class DialogueFlowTests
         Click();
         Click();
         yield return Frame();
-        harness.RestartAll(); // what R does
+        harness.PressRestartKey(); // what R does during a dialogue: full restart
         yield return Frame();
         yield return Frame();
         Assert.IsFalse(DialogueActive || PanelShown, "Restart clears and hides the dialogue");
@@ -342,6 +342,18 @@ public class DialogueFlowTests
         StringAssert.StartsWith("Sinclair", Speaker);
         Assert.AreEqual(2, starts["TutorialWave1"], "Once per run");
         yield return ReadAll(new List<string>());
+
+        // R during wave 2 gameplay (not defeated) is still a full restart back to wave 1.
+        yield return Until(() => encounter.CurrentWaveIndex == 1 && encounter.State == WaveEncounter.EncounterState.Spawning && encounter.AliveCount > 0, 60f);
+        Assert.IsTrue(encounter.CurrentWaveIndex == 1 && encounter.AliveCount > 0, "Wave 2 under way");
+        harness.PressRestartKey();
+        yield return Frame();
+        Assert.IsTrue(encounter.CurrentWaveIndex == 0 && encounter.State == WaveEncounter.EncounterState.WaitingForWave &&
+                      encounter.AliveCount == 0 && encounter.SpawnedCount == 0, "R during gameplay restarts the whole level at wave 1");
+        yield return ClearWave(encounter, 0);
+        Assert.AreEqual("TutorialWave1", Sequence, "Wave 1 dialogue plays on the restarted run");
+        yield return ReadAll(new List<string>());
+
         yield return ClearWave(encounter, 1);
         yield return ReadAll(new List<string>());
         yield return ClearWave(encounter, 2);
@@ -349,7 +361,7 @@ public class DialogueFlowTests
 
         // Restart during the final dialogue: no Debriefing.
         Assert.AreEqual("TutorialWave3 1", Sequence, "Final dialogue after the boss");
-        harness.RestartAll();
+        harness.PressRestartKey(); // R: full restart
         yield return Frame();
         yield return Frame();
         Assert.IsTrue(!DialogueActive && Time.timeScale == 1f && encounter.CurrentWaveIndex == 0 && !encounter.IsCompleted,
@@ -357,6 +369,136 @@ public class DialogueFlowTests
         Assert.IsTrue(hud.ControlsVisible, "Restart during the final dialogue brings the controls bar back");
         yield return ForRealSeconds(4f, () => { });
         Assert.AreEqual(Level, ActiveScene, "Debriefing does not load after restarting during the final dialogue");
+    }
+
+    private static int CountShots() =>
+        Object.FindObjectsByType<TestEnemyBullet>(FindObjectsSortMode.None).Length +
+        Object.FindObjectsByType<TestHomingRocket>(FindObjectsSortMode.None).Length +
+        Object.FindObjectsByType<TestProjectile>(FindObjectsSortMode.None).Length;
+
+    private static Behaviour AbelController() =>
+        Object.FindObjectsByType<Behaviour>(FindObjectsInactive.Include, FindObjectsSortMode.None).FirstOrDefault(b => b.GetType().Name == "PlayerController");
+
+    // Holds a direction through Abel's PlayerController movement (what the Move action does each frame).
+    private IEnumerator HoldMove(Vector2 direction, float seconds)
+    {
+        Behaviour abel = AbelController();
+        MethodInfo move = abel.GetType().GetMethod("HandleMovement", Any);
+        float end = Time.realtimeSinceStartup + seconds;
+        while (Time.realtimeSinceStartup < end)
+        {
+            move.Invoke(abel, new object[] { direction });
+            yield return Frame();
+        }
+    }
+
+    // The ship is on screen and can reach the top and bottom of the normal play area (boundary walls ride with the rig).
+    private IEnumerator AssertShipOnScreenAndMoves(TestPlayerShip ship, string when)
+    {
+        Camera cam = Camera.main;
+        Vector3 view = cam.WorldToViewportPoint(ship.transform.position);
+        Assert.IsTrue(view.z > 0f && view.x > 0.05f && view.x < 0.95f && view.y > 0.05f && view.y < 0.95f,
+            $"{when}: the ship is on screen (view {view:F2})");
+        yield return HoldMove(Vector2.up, 2f);
+        float top = cam.WorldToViewportPoint(ship.transform.position).y;
+        yield return HoldMove(Vector2.down, 2f);
+        float bottom = cam.WorldToViewportPoint(ship.transform.position).y;
+        Debug.Log($"[DialogueFlow] {when}: ship reach view y {bottom:F2} .. {top:F2}");
+        Assert.IsTrue(top > 0.6f && top < 0.95f, $"{when}: holding Up reaches the normal top of the play area (view y {top:F2})");
+        Assert.IsTrue(bottom > 0.05f && bottom < 0.3f, $"{when}: holding Down reaches the normal bottom, still on screen (view y {bottom:F2})");
+        yield return HoldMove(Vector2.up, 0.5f);
+    }
+
+    // Lets wave w run with its enemies alive (and firing) until it is well under way, then destroys the ship and retries
+    // with R, checking the retry starts that same wave cleanly.
+    private IEnumerator DieAndRetry(WaveEncounter encounter, EncounterTestHarness harness, TestPlayerHealth health, TestPlayerShip ship,
+        EncounterDebugHUD hud, int w, List<int> started)
+    {
+        yield return Until(() => encounter.CurrentWaveIndex == w && encounter.State == WaveEncounter.EncounterState.Spawning && encounter.AliveCount > 0, 60f);
+        yield return ForRealSeconds(4f, () => { }); // enemies on screen and attacking
+        int spawnedBefore = 0;
+        for (int i = 0; i < w; i++) spawnedBefore += encounter.Waves[i].TotalEnemies;
+        Assert.Greater(encounter.SpawnedCount, spawnedBefore, $"Wave {w + 1} has spawned enemies before the defeat");
+        Assert.Greater(encounter.AliveCount, 0, $"Wave {w + 1} enemies are on screen before the defeat");
+
+        // Partial damage first, then the killing hit.
+        Assert.IsTrue(health.TryTakeHit(2), "The ship takes damage");
+        Assert.Less(health.HitsRemaining, health.MaxHits);
+        health.TryTakeHit(health.MaxHits);
+        yield return Frame();
+        Assert.IsTrue(health.IsDefeated && encounter.IsFailed && !ship.enabled, $"Defeat in wave {w + 1} fails the encounter and stops the ship");
+        yield return ForRealSeconds(1f, () => { });
+        Assert.IsTrue(hud.ResultVisible && hud.ResultTitle == "SHIP DESTROYED", "Defeat screen shown");
+        StringAssert.Contains($"retry wave {w + 1}", hud.ResultBody, "The defeat screen says which wave R retries");
+        int leftoverEnemies = encounter.AliveCount;
+        int leftoverShots = CountShots();
+        Debug.Log($"[DialogueFlow] Defeat in wave {w + 1}: {leftoverEnemies} enemies and {leftoverShots} shots left over before retry.");
+        started.Clear();
+
+        harness.PressRestartKey(); // R after defeat
+        yield return Frame();
+        yield return Frame();
+        Assert.AreEqual(w, encounter.CurrentWaveIndex, $"R after defeat retries wave {w + 1}");
+        Assert.AreEqual(WaveEncounter.EncounterState.WaitingForWave, encounter.State, "The retried wave starts from its beginning");
+        Assert.AreEqual(0, encounter.AliveCount, "No enemies left from the failed attempt");
+        Assert.AreEqual(0, Object.FindObjectsByType<TestEnemyMover>(FindObjectsSortMode.None).Length, "No enemy objects left over");
+        Assert.AreEqual(0, CountShots(), "No shots left from the failed attempt");
+        Assert.AreEqual(spawnedBefore, encounter.SpawnedCount, "Tallies back to where the wave began");
+        Assert.IsTrue(!health.IsDefeated && health.HitsRemaining == health.MaxHits, "Full hull after retry");
+        Assert.IsTrue(ship.enabled && AbelController().enabled, "Ship and controls back on");
+        Assert.IsTrue(!hud.ResultVisible && hud.ControlsVisible, "Defeat screen gone, controls bar shown");
+        Assert.IsTrue(!DialogueActive && Time.timeScale == 1f, "No dialogue, game running");
+        Assert.Greater(Object.FindAnyObjectByType<RailPathFollower>().Travelled, 20f, "The rail had moved on before the retry (it is not sent back)");
+        yield return AssertShipOnScreenAndMoves(ship, $"Right after retrying wave {w + 1}");
+
+        yield return Until(() => encounter.State == WaveEncounter.EncounterState.Spawning, 30f);
+        CollectionAssert.AreEqual(new[] { w }, started, $"Only wave {w + 1} starts again (earlier waves are not replayed)");
+    }
+
+    [UnityTest, Timeout(900000)]
+    public IEnumerator Defeat_RetriesTheSameWave_Wave2AndBoss_ThenReachesDebriefing()
+    {
+        SceneManager.LoadScene(Level);
+        yield return Until(() => ActiveScene == Level, 20f);
+        yield return null;
+        WaveEncounter encounter = Object.FindAnyObjectByType<WaveEncounter>();
+        EncounterTestHarness harness = Object.FindAnyObjectByType<EncounterTestHarness>();
+        TestPlayerShip ship = Object.FindAnyObjectByType<TestPlayerShip>();
+        TestPlayerHealth health = Object.FindAnyObjectByType<TestPlayerHealth>();
+        health.Configure(100000, 0f); // no accidental defeats; the test destroys the ship itself
+        EncounterDebugHUD hud = Object.FindAnyObjectByType<EncounterDebugHUD>();
+        var started = new List<int>();
+        encounter.onWaveStarted.AddListener(started.Add);
+
+        yield return ClearWave(encounter, 0);
+        Assert.AreEqual("TutorialWave1", Sequence);
+        yield return ReadAll(new List<string>());
+
+        // Defeat in wave 2: retry wave 2 only; wave 1 and its dialogue are not replayed.
+        yield return DieAndRetry(encounter, harness, health, ship, hud, 1, started);
+        Assert.AreEqual(1, starts["TutorialWave1"], "Wave 1 dialogue not replayed by the retry");
+        yield return ClearWave(encounter, 1);
+        Assert.AreEqual("TutorialWave2", Sequence, "Wave 2 dialogue plays after the retried wave 2");
+        yield return ReadAll(new List<string>());
+        yield return AssertShipOnScreenAndMoves(ship, "After the wave 2 dialogue (following a retry)");
+        yield return ClearWave(encounter, 2);
+
+        // Defeat in the boss fight: retry the boss.
+        yield return DieAndRetry(encounter, harness, health, ship, hud, 3, started);
+        yield return ClearWave(encounter, 3);
+        Assert.AreEqual("TutorialWave3 1", Sequence, "Final dialogue after the retried boss");
+        var lines = new List<string>();
+        yield return ReadAll(lines, () => ActiveScene != Level ? "the scene changed before the last line" : null);
+        Assert.AreEqual(5, lines.Count, "All 'After Wave 3' lines shown");
+
+        yield return Until(() => ActiveScene == "DebriefingScene" && DialogueActive, 20f);
+        Assert.AreEqual("DebriefingScene", ActiveScene, "The level still reaches Debriefing after retries");
+        Assert.AreEqual("Debriefing", Sequence);
+        foreach (KeyValuePair<string, int> kv in starts)
+        {
+            Assert.AreEqual(1, kv.Value, $"'{kv.Key}' plays exactly once despite the retries");
+        }
+        CollectionAssert.IsSubsetOf(new[] { "TutorialWave1", "TutorialWave2", "TutorialWave3 1", "Debriefing" }, starts.Keys);
     }
 }
 #endif
