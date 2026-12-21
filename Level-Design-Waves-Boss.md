@@ -662,7 +662,7 @@ Manual play-test checklist (`LevelWaves_Demo_Integrated`, Unity 6000.6.3f1):
 
 ### Milestone 3 story flow and wave dialogue (with Ronit's dialogue system)
 
-Scene order (Build Settings): **TitleScreen -> Intro -> LevelWaves_Demo_Integrated -> DebriefingScene**. Start from
+Scene order (Build Settings): **TitleScreen -> Intro -> LevelWaves_Demo_Integrated -> DebriefingScene -> MercuryIntro**. Start from
 `Assets/Scenes/TitleScreen.unity`.
 
 - **TitleScreen:** the player types a name in Ronit's field (blank = Johnson), and Start! fades to Intro (it pointed
@@ -674,7 +674,8 @@ Scene order (Build Settings): **TitleScreen -> Intro -> LevelWaves_Demo_Integrat
   only after its last line. Wave 3 leads straight into the boss. After the boss, Ronit's "After Wave 3" lines
   (`TutorialWave3 1`) play, and Debriefing loads only after the last of them. Pressing **R** during any dialogue clears
   it, unpauses and starts the level fresh (and Debriefing does not load).
-- **Debriefing:** plays Ronit's L3 dialogue over his room artwork.
+- **Debriefing:** plays Ronit's L3 dialogue over his room artwork. After its last line, Ronit's **MercuryIntro** scene
+  loads (once) and plays his Mercury dialogue (`Debriefing.asset` -> `nextSceneOnComplete`).
 
 Changes outside the dialogue scripts: `WaveEncounter.HoldAfterWave` (the encounter waits while it is set),
 `DialogueManager.CancelSequence()` (used on restart), and `EncounterDebugHUD.SetControlsVisible()`. The bottom controls

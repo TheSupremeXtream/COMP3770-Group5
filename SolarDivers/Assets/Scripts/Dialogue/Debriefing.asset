@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Debriefing
   m_EditorClassIdentifier: Assembly-CSharp::GameFlow.Dialogue.DialogueSequence
   pauseGameplay: 1
-  nextSceneOnComplete: 
+  nextSceneOnComplete: MercuryIntro
   lines:
   - speakerName: 
     portrait: {fileID: 0}

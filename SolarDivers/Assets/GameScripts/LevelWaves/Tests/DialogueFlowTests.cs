@@ -55,11 +55,18 @@ public class DialogueFlowTests
     private static string ActiveScene => SceneManager.GetActiveScene().name;
     private static void Click() => Manager.GetType().GetMethod("AdvanceOrComplete").Invoke(Manager, null);
 
+    // Every scene load during a test, in order (to check a scene loads exactly once).
+    private readonly List<string> sceneLoads = new List<string>();
+    private void OnSceneLoaded(Scene scene, LoadSceneMode mode) => sceneLoads.Add(scene.name);
+
     [SetUp]
     public void SetUp()
     {
         starts.Clear();
         lastSequence = null;
+        sceneLoads.Clear();
+        SceneManager.sceneLoaded -= OnSceneLoaded;
+        SceneManager.sceneLoaded += OnSceneLoaded;
         // GameSession and the fader persist between scenes (DontDestroyOnLoad); start each test without leftovers.
         foreach (string name in new[] { "GameSession", "SceneTransitionFader", "DialogueManager" })
         {
@@ -121,10 +128,15 @@ public class DialogueFlowTests
         }
     }
 
+    // Number of lines in the sequence the last ReadAll read, taken from Ronit's dialogue asset (so wording edits that
+    // split or merge lines do not need test changes).
+    private int lastSequenceLineCount;
+
     // Clicks through the active sequence line by line, checking 'mustHold' before each click; returns the lines shown.
     private IEnumerator ReadAll(List<string> lines, Func<string> mustHold = null)
     {
         string sequence = Sequence;
+        lastSequenceLineCount = sequence != null ? ((System.Collections.ICollection)Get(Get(Manager, "_activeSequence"), "lines")).Count : 0;
         for (int guard = 0; Sequence == sequence && guard < 400; guard++)
         {
             if ((bool)Get(Manager, "_isTyping"))
@@ -285,7 +297,7 @@ public class DialogueFlowTests
             }
             else
             {
-                Assert.AreEqual(5, lines.Count, "All of Ronit's 'After Wave 3' lines are shown after the boss");
+                Assert.AreEqual(lastSequenceLineCount, lines.Count, "All of Ronit's 'After Wave 3' lines are shown after the boss");
                 StringAssert.Contains("leaving Martian orbital space", string.Join(" ", lines));
                 Assert.IsTrue(lines.Any(l => l.Contains($"Major {expectedName} to Admiral Vandham")), "The final dialogue uses the player's name");
                 Assert.AreEqual(Level, ActiveScene, "Still in the level right after the last line");
@@ -298,14 +310,34 @@ public class DialogueFlowTests
         Assert.AreEqual("Debriefing", Sequence, "Debriefing plays Ronit's L3 dialogue");
         Assert.AreEqual(1f, Time.timeScale, "Time runs normally in Debriefing");
         var debriefLines = new List<string>();
-        yield return ReadAll(debriefLines);
+        // Mercury Intro may not load (or even start loading) while any Debriefing line is still showing.
+        yield return ReadAll(debriefLines, () =>
+            ActiveScene != "DebriefingScene" || sceneLoads.Contains("MercuryIntro") ? "left Debriefing before its last line" : null);
         AssertNameUsed("Debriefing", debriefLines, expectedName);
         Assert.IsTrue(debriefLines.Any(l => l.Contains($"Major {expectedName}, reporting for duty.")), "Debriefing uses the player's name");
+        Assert.AreEqual(1, sceneLoads.Count(s => s == "DebriefingScene"), "Debriefing loaded once");
+
+        // Mercury Intro, after the player advances past the last Debriefing line.
+        yield return Until(() => ActiveScene == "MercuryIntro" && DialogueActive, 20f);
+        Assert.AreEqual("MercuryIntro", ActiveScene, "Advancing past the last Debriefing line leads to Mercury Intro");
+        Assert.AreEqual("MercuryIntro", Sequence, "Mercury Intro plays Ronit's Mercury dialogue");
+        Assert.IsTrue(PanelShown, "Mercury Intro dialogue panel visible");
+        Assert.AreEqual(Time.timeScale, 1f, "Time runs normally in Mercury Intro");
+        var mercuryLines = new List<string>();
+        yield return ReadAll(mercuryLines, () => ActiveScene == "MercuryIntro" ? null : "left Mercury Intro before its last line");
+        Debug.Log("[DialogueFlow] Mercury Intro:\n  " + string.Join("\n  ", mercuryLines));
+        AssertNameUsed("MercuryIntro", mercuryLines, expectedName);
+        yield return ForRealSeconds(3f, () => { });
+        Assert.AreEqual("MercuryIntro", ActiveScene, "Mercury Intro is the last scene of the flow");
+        Assert.AreEqual(1, sceneLoads.Count(s => s == "MercuryIntro"), "Mercury Intro loads exactly once");
+        CollectionAssert.AreEqual(new[] { "TitleScreen", "Intro", Level, "DebriefingScene", "MercuryIntro" }, sceneLoads,
+            "Scene order: TitleScreen -> Intro -> Level -> Debriefing -> Mercury Intro, each once");
+
         foreach (KeyValuePair<string, int> kv in starts)
         {
             Assert.AreEqual(1, kv.Value, $"'{kv.Key}' should play exactly once in the full flow");
         }
-        CollectionAssert.IsSubsetOf(new[] { "Intro", "TutorialWave1", "TutorialWave2", "TutorialWave3 1", "Debriefing" }, starts.Keys);
+        CollectionAssert.IsSubsetOf(new[] { "Intro", "TutorialWave1", "TutorialWave2", "TutorialWave3 1", "Debriefing", "MercuryIntro" }, starts.Keys);
     }
 
     [UnityTest, Timeout(600000)]
@@ -489,7 +521,7 @@ public class DialogueFlowTests
         Assert.AreEqual("TutorialWave3 1", Sequence, "Final dialogue after the retried boss");
         var lines = new List<string>();
         yield return ReadAll(lines, () => ActiveScene != Level ? "the scene changed before the last line" : null);
-        Assert.AreEqual(5, lines.Count, "All 'After Wave 3' lines shown");
+        Assert.AreEqual(lastSequenceLineCount, lines.Count, "All 'After Wave 3' lines shown");
 
         yield return Until(() => ActiveScene == "DebriefingScene" && DialogueActive, 20f);
         Assert.AreEqual("DebriefingScene", ActiveScene, "The level still reaches Debriefing after retries");
