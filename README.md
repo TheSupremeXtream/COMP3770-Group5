@@ -17,4 +17,9 @@
 - Leonardo Sato.
   - Enemy behaviour.
   
-The documentation can be found in the ./Doc folder.
+The code documentation can be found in the SolarDivers/Doc folder.
+
+## How to build the game (Windows)
+Open the unity project in the SolarDivers folder using unity version 6000.6.3f1.
+
+Select **File** \> **Build Profiles**, choose Windows target platform, and then select **Build and Run**. 
